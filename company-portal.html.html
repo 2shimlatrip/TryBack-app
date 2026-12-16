@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TryBack — Brand & Company Partner Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0f172a;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+
+  .auth-gate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top left, #eff6ff 0%, #ffffff 48%);
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  .logo-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--text);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+
+  .role-chip {
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 11px;
+    margin: 18px 0 20px;
+  }
+
+  .auth-tab {
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .auth-tab.active { background: #ffffff; color: var(--text); box-shadow: var(--shadow-sm); }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+
+  .nav-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .nav-pill.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+
+  .container { max-width: 1220px; margin: 22px auto; padding: 0 20px 64px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin: 5px 0 3px; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .panel-header h2 { margin: 0; font-size: 18px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .field-group { margin-bottom: 14px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+  .req-star { color: var(--rose); }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 13.5px;
+    background: #ffffff;
+    color: var(--text);
+    outline: none;
+  }
+
+  .photo-builder-box {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .photo-slot-row {
+    display: grid;
+    grid-template-columns: 76px 1fr 190px 64px 40px;
+    gap: 10px;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 720px) {
+    .photo-slot-row { grid-template-columns: 1fr; }
+  }
+
+  .slot-num-badge {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--text);
+    color: #ffffff;
+    padding: 5px 9px;
+    border-radius: 7px;
+    text-align: center;
+  }
+
+  .slot-thumb {
+    width: 54px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+
+  .escrow-preview {
+    background: #f8fafc;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin: 16px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+  }
+
+  .track-input-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 7px;
+    align-items: center;
+  }
+
+  .track-input-row input {
+    padding: 6px 9px;
+    font-size: 12px;
+    border-radius: 8px;
+    min-width: 170px;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-emerald { background: var(--emerald); color: #ffffff; }
+  .btn-amber { background: var(--amber); color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-rose { background: var(--rose); color: #ffffff; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 13px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-green { background: var(--emerald-soft); color: var(--emerald); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-blue { background: var(--blue-soft); color: var(--blue); }
+  .b-red { background: var(--rose-soft); color: var(--rose); }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    z-index: 120;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="brand-auth" class="auth-gate">
+  <div class="auth-card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="logo-wrap brand-font">
+        <div class="logo-badge">T</div>
+        TryBack
+      </div>
+      <span class="role-chip">BRAND PORTAL • CLOUD</span>
+    </div>
+    <p style="font-size:13.5px; color:var(--muted); margin:8px 0 0; line-height:1.45;">
+      New partner registrations require Master Admin approval. Uploaded products go live after Master verification.
+    </p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-b-login" onclick="switchBrandAuth('login')">Brand Sign In</button>
+      <button class="auth-tab" id="tab-b-signup" onclick="switchBrandAuth('signup')">Register Brand</button>
+    </div>
+
+    <div id="form-b-login">
+      <div class="field-group">
+        <label>Brand / Company Name</label>
+        <input type="text" id="bl-name" placeholder="e.g. DermaPure Labs" value="DermaPure Labs">
+      </div>
+      <div class="field-group">
+        <label>Partner Password</label>
+        <input type="password" id="bl-pass" placeholder="Default demo pass: 1234" value="1234">
+      </div>
+      <button class="btn" style="width:100%; justify-content:center;" onclick="handleBrandLogin()">Enter Brand Dashboard</button>
+      <p style="font-size:11.5px; color:var(--muted); margin:12px 0 0; text-align:center;">
+        Verified demo brands: <strong>DermaPure Labs</strong>, <strong>BrewCraft India</strong> (Pass: 1234)
+      </p>
+    </div>
+
+    <div id="form-b-signup" class="hidden">
+      <div class="field-group">
+        <label>Company / Brand Name <span class="req-star">*</span></label>
+        <input type="text" id="bs-name" placeholder="e.g. GlowAura Naturals">
+      </div>
+      <div class="field-group">
+        <label>Official Gmail / Email <span class="req-star">*</span></label>
+        <input type="email" id="bs-email" placeholder="founder@gmail.com">
+      </div>
+      <div class="field-group">
+        <label>Contact Mobile Number <span class="req-star">*</span></label>
+        <input type="tel" id="bs-phone" maxlength="10" placeholder="9876543210">
+      </div>
+      <div class="field-group">
+        <label>GSTIN (Optional)</label>
+        <input type="text" id="bs-gst" placeholder="06AABCU9603R1ZM">
+      </div>
+      <div class="field-group">
+        <label>Create Password <span class="req-star">*</span></label>
+        <input type="password" id="bs-pass" placeholder="Min 4 characters">
+      </div>
+      <button class="btn" style="width:100%; justify-content:center;" onclick="handleBrandSignup()">Submit for Master Verification</button>
+    </div>
+  </div>
+</div>
+
+<div id="brand-dashboard" class="hidden">
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="logo-wrap brand-font">
+        <div class="logo-badge">T</div>
+        TryBack
+      </div>
+      <span class="role-chip" id="header-brand-name">BRAND PARTNER</span>
+    </div>
+
+    <div class="nav-pills">
+      <button class="nav-pill active" id="nav-b-orders" onclick="switchBrandTab('orders')">Orders, Tracking & Videos</button>
+      <button class="nav-pill" id="nav-b-launch" onclick="switchBrandTab('launch')">+ Add Product (10 Photos)</button>
+      <button class="nav-pill" id="nav-b-campaigns" onclick="switchBrandTab('campaigns')">My Products & Sales</button>
+      <button class="nav-pill" id="nav-b-payments" onclick="switchBrandTab('payments')">Payment Links & Escrow</button>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <span class="badge b-green" style="align-self:center;">● Verified Partner</span>
+      <button class="btn btn-outline btn-sm" style="color:var(--rose);" onclick="logoutBrand()">Logout</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid" id="brand-kpis"></div>
+
+    <div id="view-b-orders">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Customer Orders, Delivery Tracking & Video Verification</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">
+              Save the <strong>Delivery Tracking Link</strong> for each order—it automatically syncs to the Customer App and the Exported Excel Sheet.
+            </p>
+          </div>
+          <button class="btn btn-emerald btn-sm" onclick="exportFullExcel()">📊 Export Proper Excel Sheet (.xls)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID, Value & Payment</th>
+                <th>Customer, Address & Delivery Link</th>
+                <th>Status</th>
+                <th>Customer Review Video</th>
+                <th>Brand Action</th>
+              </tr>
+            </thead>
+            <tbody id="brand-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-b-launch" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Submit New Product for Master Verification</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">
+              Your product will go live on the Customer Store once verified by Master Admin.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>Product Name <span class="req-star">*</span></label>
+            <input type="text" id="cmp-name" placeholder="e.g. Vitamin C 10% Glow Serum (30ml)">
+          </div>
+          <div>
+            <label>Category <span class="req-star">*</span></label>
+            <select id="cmp-cat">
+              <option value="Skincare">Skincare</option>
+              <option value="Books & Study">Books & Study</option>
+              <option value="Tech & Gadgets">Tech & Gadgets</option>
+              <option value="Nutrition">Nutrition</option>
+            </select>
+          </div>
+          <div>
+            <label>Product MRP / Selling Price (₹) <span class="req-star">*</span></label>
+            <input type="number" id="cmp-mrp" value="500" oninput="updateEscrowPreview()">
+          </div>
+          <div>
+            <label>Total Cashback + Coupon Reward (₹) <span class="req-star">*</span></label>
+            <input type="number" id="cmp-reward" value="300" oninput="updateEscrowPreview()">
+          </div>
+          <div>
+            <label>Trial Units / Slots <span class="req-star">*</span></label>
+            <input type="number" id="cmp-slots" value="20" oninput="updateEscrowPreview()">
+          </div>
+          <div>
+            <label>Brand Repeat Coupon Code <span class="req-star">*</span></label>
+            <input type="text" id="cmp-code" placeholder="e.g. GLOW40" value="BRAND40">
+          </div>
+          <div>
+            <label>Direct UPI Cashback %</label>
+            <input type="number" id="cmp-upi-pct" value="60" oninput="updateEscrowPreview()">
+          </div>
+          <div>
+            <label>Brand Repeat Coupon %</label>
+            <input type="number" id="cmp-coup-pct" value="40" oninput="updateEscrowPreview()">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label>Product Description & Usage Instructions <span class="req-star">*</span></label>
+          <textarea id="cmp-desc" rows="2" placeholder="Describe key ingredients/features and how customer should test it..."></textarea>
+        </div>
+
+        <div class="photo-builder-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <strong style="font-size:14px;">Product Gallery Photos (Max 10 Photos — Numbered) <span class="req-star">*</span></strong>
+              <div style="font-size:12px; color:var(--muted);">
+                Har slot me <strong>Image Link</strong> dalein ya <strong>Photo Upload</strong> karein. Kam se kam <strong>1 photo compulsory</strong> hai.
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="add-photo-slot-btn" onclick="addPhotoSlot()">+ Add Photo Slot (Max 10)</button>
+          </div>
+          <div id="photo-slots-container"></div>
+        </div>
+
+        <div class="escrow-preview" id="escrow-preview-box"></div>
+
+        <button class="btn btn-emerald" onclick="publishCampaign()">Submit Product for Master Verification</button>
+      </div>
+    </div>
+
+    <div id="view-b-campaigns" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>My Listed Products & Verification Status</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">Status shows whether product is PENDING_VERIFY, LIVE, or PAUSED by Master Admin.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product & Photos</th>
+                <th>Price / Reward</th>
+                <th>Units Sold</th>
+                <th>Gross Sales (₹)</th>
+                <th>Slots Left</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="brand-campaigns-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-b-payments" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>1. Company Razorpay / Direct Payment Link (Generates Customer UPI QR)</h2>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label>Company Razorpay Payment Link <span class="req-star">*</span></label>
+            <input type="url" id="b-direct-pay-link" placeholder="https://rzp.io/l/yourcompany">
+          </div>
+          <div>
+            <label>Company Merchant UPI ID (For QR Generation) <span class="req-star">*</span></label>
+            <input type="text" id="b-merchant-upi" placeholder="companyname@okicici">
+          </div>
+        </div>
+        <button class="btn" style="margin-top:12px;" onclick="saveCompanyPaymentLink()">Save Razorpay & UPI Details</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div><h2>2. Transfer Cashback + Platform Fee to TryBack Master Account</h2></div>
+        </div>
+        <div style="background:var(--blue-soft); border:1px solid #bfdbfe; border-radius:12px; padding:14px; margin-bottom:14px; font-size:13px;">
+          <strong>Official TryBack Master Payment Gateway / Link:</strong><br>
+          <span id="master-payment-link-display" style="font-family:monospace; color:var(--blue); font-weight:700;">https://razorpay.me/@trybackplatform</span>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-left:8px;" onclick="copyMasterLink()">Copy Link</button>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label>Transfer Amount (₹)</label>
+            <input type="number" id="escrow-amt" value="5000">
+          </div>
+          <div>
+            <label>UTR / Razorpay Transaction ID</label>
+            <input type="text" id="escrow-utr" placeholder="e.g. UTR4029182910">
+          </div>
+        </div>
+        <button class="btn btn-emerald" style="margin-top:12px;" onclick="recordEscrowDeposit()">Record Escrow Deposit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="video-modal" class="modal-bg"><div class="modal-box" id="video-modal-content"></div></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAHQi-MEZrTykGyaqAhrUegbOeS8HP2Sz4",
+    authDomain: "tryback-7afc1.firebaseapp.com",
+    projectId: "tryback-7afc1",
+    storageBucket: "tryback-7afc1.firebasestorage.app",
+    messagingSenderId: "1012122582448",
+    appId: "1:1012122582448:web:4209305d6c0c4a7ff7ea75",
+    measurementId: "G-K19FN3KNKS"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const firestore = getFirestore(app);
+  const DB_DOC_REF = doc(firestore, "tryback_live", "main_db");
+  const BRAND_SESSION_KEY = 'tryback_active_brand';
+
+  const SEED_DB = {
+    config: { platformFeePct: 10, returnDays: 7, defaultUpiPct: 60, defaultCouponPct: 40, minWithdrawal: 50, freeDeliveryMinOrder: 499, standardDeliveryFee: 49, payoutGateway: 'Razorpay + RazorpayX', rzpKeyId: '', adminPin: 'admin123' },
+    users: [],
+    brands: [
+      { name: 'DermaPure Labs', email: 'founder@dermapure.in', phone: '9811100001', pass: '1234', upiId: 'dermapure@icici', payLink: 'https://rzp.io/l/dermapure', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 },
+      { name: 'BrewCraft India', email: 'ops@brewcraft.in', phone: '9811100002', pass: '1234', upiId: 'brewcraft@hdfcbank', payLink: 'https://rzp.io/l/brewcraft', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 }
+    ],
+    products: [],
+    orders: [],
+    queries: [],
+    notifications: [],
+    ledger: []
+  };
+
+  let LIVE_DB = JSON.parse(JSON.stringify(SEED_DB));
+  let photoSlots = [''];
+
+  function getDB() {
+    return LIVE_DB;
+  }
+
+  async function saveDB(db) {
+    LIVE_DB = db;
+    await setDoc(DB_DOC_REF, db);
+  }
+
+  onSnapshot(DB_DOC_REF, (snap) => {
+    if (snap.exists()) {
+      LIVE_DB = snap.data();
+    } else {
+      setDoc(DB_DOC_REF, SEED_DB);
+    }
+    const savedBrand = sessionStorage.getItem(BRAND_SESSION_KEY);
+    if (savedBrand) {
+      const bObj = (LIVE_DB.brands || []).find(b => b.name === savedBrand);
+      if (!bObj || (bObj.status && bObj.status !== 'VERIFIED')) {
+        logoutBrand();
+        return;
+      }
+      renderBrandDashboard();
+    }
+  });
+
+  window.switchBrandAuth = function(mode) {
+    document.getElementById('tab-b-login').classList.toggle('active', mode === 'login');
+    document.getElementById('tab-b-signup').classList.toggle('active', mode === 'signup');
+    document.getElementById('form-b-login').classList.toggle('hidden', mode !== 'login');
+    document.getElementById('form-b-signup').classList.toggle('hidden', mode !== 'signup');
+  };
+
+  window.handleBrandLogin = function() {
+    const db = getDB();
+    const nameInput = document.getElementById('bl-name').value.trim();
+    const passInput = document.getElementById('bl-pass').value.trim();
+    if (!nameInput) return alert('Enter Brand / Company Name');
+
+    const brand = (db.brands || []).find(b => b.name.toLowerCase() === nameInput.toLowerCase());
+    if (!brand) return alert('Company not found! Please register first.');
+    if ((brand.pass || '1234') !== passInput) {
+      return alert('Incorrect password.');
+    }
+
+    const status = brand.status || 'VERIFIED';
+    if (status === 'PENDING_APPROVAL') {
+      return alert('Verification Pending: Your company account is awaiting Master Admin approval. Once Master Admin verifies your account, you can sign in.');
+    }
+    if (status === 'SUSPENDED') {
+      return alert('Your partner account is currently suspended by Master Admin.');
+    }
+
+    sessionStorage.setItem(BRAND_SESSION_KEY, brand.name);
+    enterDashboard(brand.name);
+  };
+
+  window.handleBrandSignup = async function() {
+    const db = getDB();
+    const name = document.getElementById('bs-name').value.trim();
+    const email = document.getElementById('bs-email').value.trim();
+    const phone = document.getElementById('bs-phone').value.trim();
+    const gst = document.getElementById('bs-gst').value.trim();
+    const pass = document.getElementById('bs-pass').value.trim();
+
+    if (!name || !email || !phone || !pass) {
+      return alert('Please fill all compulsory (*) fields.');
+    }
+
+    db.brands = db.brands || [];
+    if (db.brands.some(b => b.name.toLowerCase() === name.toLowerCase())) {
+      return alert('This brand name is already registered. Please sign in.');
+    }
+
+    db.brands.push({
+      name,
+      email,
+      phone,
+      gst,
+      pass,
+      upiId: '',
+      payLink: '',
+      status: 'PENDING_APPROVAL',
+      totalSlots: 50,
+      usedSlots: 0
+    });
+    await saveDB(db);
+
+    document.getElementById('bs-name').value = '';
+    document.getElementById('bs-email').value = '';
+    document.getElementById('bs-phone').value = '';
+    document.getElementById('bs-gst').value = '';
+    document.getElementById('bs-pass').value = '';
+
+    alert('Registration submitted! Your company account will become active after Master Admin verifies it.');
+    switchBrandAuth('login');
+  };
+
+  function enterDashboard(brandName) {
+    document.getElementById('brand-auth').classList.add('hidden');
+    document.getElementById('brand-dashboard').classList.remove('hidden');
+    document.getElementById('header-brand-name').textContent = brandName.toUpperCase();
+    renderPhotoSlots();
+    updateEscrowPreview();
+    renderBrandDashboard();
+  }
+
+  window.logoutBrand = function() {
+    sessionStorage.removeItem(BRAND_SESSION_KEY);
+    document.getElementById('brand-dashboard').classList.add('hidden');
+    document.getElementById('brand-auth').classList.remove('hidden');
+  };
+
+  window.switchBrandTab = function(tab) {
+    ['orders', 'launch', 'campaigns', 'payments'].forEach(t => {
+      document.getElementById('view-b-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('nav-b-' + t).classList.toggle('active', t === tab);
+    });
+    renderBrandDashboard();
+  };
+
+  function renderBrandDashboard() {
+    const brandName = sessionStorage.getItem(BRAND_SESSION_KEY);
+    if (!brandName) return;
+    const db = getDB();
+
+    const myProds = (db.products || []).filter(p => p.brand === brandName);
+    const myOrders = (db.orders || []).filter(o => o.brand === brandName);
+    const grossSales = myOrders.reduce((s, o) => s + (Number(o.price) || 0), 0);
+    const pendingVerify = myOrders.filter(o => o.status === 'VIDEO_SUBMITTED' || o.status === 'DELIVERED_WAITING').length;
+    const brandObj = (db.brands || []).find(b => b.name === brandName) || {};
+
+    document.getElementById('brand-kpis').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Total Trial Orders</div><div class="kpi-val">${myOrders.length}</div><div class="kpi-sub">Across ${myProds.length} products</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gross Trial Sales</div><div class="kpi-val" style="color:var(--emerald);">₹${grossSales}</div><div class="kpi-sub">Direct UPI / COD</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Video Check</div><div class="kpi-val" style="color:var(--amber);">${pendingVerify}</div><div class="kpi-sub">Verify & approve</div></div>
+      <div class="kpi-card"><div class="kpi-label">Merchant UPI</div><div class="kpi-val" style="font-size:15px; margin-top:10px;">${brandObj.upiId || 'Not Set'}</div><div class="kpi-sub">Set in Payment Links tab</div></div>
+    `;
+
+    if (document.getElementById('b-direct-pay-link') && !document.getElementById('b-direct-pay-link').value) {
+      document.getElementById('b-direct-pay-link').value = brandObj.payLink || '';
+    }
+    if (document.getElementById('b-merchant-upi') && !document.getElementById('b-merchant-upi').value) {
+      document.getElementById('b-merchant-upi').value = brandObj.upiId || '';
+    }
+
+    renderBrandOrders(myOrders);
+    renderBrandCampaigns(myProds, myOrders);
+  }
+
+  function renderBrandOrders(myOrders) {
+    const tbody = document.getElementById('brand-orders-tbody');
+    if (!myOrders.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No customer orders received for your brand yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = myOrders.map(o => `
+      <tr>
+        <td>
+          <strong>${o.id}</strong><br>
+          <span style="font-size:12px;">${o.productName} (₹${o.price || 0})</span><br>
+          <span class="badge b-green">${o.paymentStatus || 'PAID'}</span>
+        </td>
+        <td>
+          <strong>${o.custName}</strong> (${o.phone})<br>
+          <small style="color:var(--muted);">${o.address || 'Address on file'}</small>
+          <div class="track-input-row">
+            <input type="text" id="trk-${o.id}" value="${o.trackingUrl || ''}" placeholder="Paste Delhivery / Courier link...">
+            <button class="btn btn-outline btn-sm" onclick="saveTrackingLink('${o.id}')">Save Link</button>
+          </div>
+        </td>
+        <td><span class="badge b-blue">${o.status}</span></td>
+        <td>
+          ${o.videoUrl ? `<button class="btn btn-outline btn-sm" onclick="viewCustomerVideo('${o.id}')">▶ Watch Video</button>` : '<small style="color:var(--muted);">Awaiting upload</small>'}
+        </td>
+        <td>
+          ${o.status === 'ORDERED' || o.status === 'SHIPPED' ? `<button class="btn btn-blue btn-sm" onclick="markOrderDelivered('${o.id}')">Mark Delivered</button>` : ''}
+          ${o.status !== 'APPROVED_PAID' ? `<button class="btn btn-emerald btn-sm" style="margin-top:4px;" onclick="approveCustomerCashback('${o.id}')">Approve Cashback</button>` : '<span class="badge b-green">Cashback Released</span>'}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  window.saveTrackingLink = async function(orderId) {
+    const db = getDB();
+    const o = (db.orders || []).find(x => x.id === orderId);
+    if (!o) return;
+    o.trackingUrl = document.getElementById('trk-' + orderId).value.trim();
+    if (o.status === 'ORDERED' && o.trackingUrl) {
+      o.status = 'SHIPPED';
+    }
+    await saveDB(db);
+    alert('Delivery tracking link saved! Customer and Excel sheet updated.');
+  };
+
+  window.markOrderDelivered = async function(orderId) {
+    const db = getDB();
+    const o = (db.orders || []).find(x => x.id === orderId);
+    if (!o) return;
+    o.status = 'DELIVERED_WAITING';
+    o.deliveredAt = new Date().toLocaleDateString();
+    await saveDB(db);
+  };
+
+  window.approveCustomerCashback = async function(orderId) {
+    const db = getDB();
+    const o = (db.orders || []).find(x => x.id === orderId);
+    if (!o || o.status === 'APPROVED_PAID') return;
+
+    o.status = 'APPROVED_PAID';
+    const upiAmt = Math.round((o.reward * o.upiPct) / 100);
+    const u = (db.users || []).find(x => x.phone === o.phone);
+    if (u) {
+      u.wallet = (u.wallet || 0) + upiAmt;
+      u.walletBalance = u.wallet;
+    }
+
+    db.ledger = db.ledger || [];
+    db.ledger.unshift({
+      time: new Date().toLocaleString(),
+      type: 'BRAND_APPROVED_CASHBACK',
+      detail: `${o.brand} approved Order ${o.id}: ₹${upiAmt} credited to ${o.custName}`
+    });
+
+    await saveDB(db);
+    alert(`Video verified! ₹${upiAmt} cashback credited to ${o.custName}'s wallet.`);
+  };
+
+  window.viewCustomerVideo = function(orderId) {
+    const db = getDB();
+    const o = (db.orders || []).find(x => x.id === orderId);
+    if (!o) return;
+    document.getElementById('video-modal-content').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Review Video — ${o.custName} (${o.id})</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('video-modal').classList.remove('open')">Close ✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted);">Submitted Video File: <strong>${o.videoUrl}</strong></p>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <button class="btn btn-emerald" onclick="approveCustomerCashback('${o.id}'); document.getElementById('video-modal').classList.remove('open');">Approve & Release Cashback</button>
+      </div>
+    `;
+    document.getElementById('video-modal').classList.add('open');
+  };
+
+  function renderPhotoSlots() {
+    const container = document.getElementById('photo-slots-container');
+    container.innerHTML = photoSlots.map((url, idx) => `
+      <div class="photo-slot-row">
+        <div class="slot-num-badge">Photo #${idx + 1}</div>
+        <input type="url" placeholder="Paste image URL (https://...)" value="${url}" onchange="updatePhotoUrl(${idx}, this.value)">
+        <input type="file" accept="image/*" onchange="handlePhotoUpload(${idx}, this)">
+        <img class="slot-thumb" src="${url || 'https://via.placeholder.com/60?text=Img'}" alt="Preview">
+        ${idx > 0 ? `<button type="button" class="btn btn-rose btn-sm" onclick="removePhotoSlot(${idx})">✕</button>` : '<span></span>'}
+      </div>
+    `).join('');
+  }
+
+  window.addPhotoSlot = function() {
+    if (photoSlots.length >= 10) return alert('Maximum 10 photos allowed.');
+    photoSlots.push('');
+    renderPhotoSlots();
+  };
+
+  window.removePhotoSlot = function(idx) {
+    photoSlots.splice(idx, 1);
+    renderPhotoSlots();
+  };
+
+  window.updatePhotoUrl = function(idx, val) {
+    photoSlots[idx] = val.trim();
+    renderPhotoSlots();
+  };
+
+  window.handlePhotoUpload = function(idx, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      photoSlots[idx] = e.target.result;
+      renderPhotoSlots();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.updateEscrowPreview = function() {
+    const mrp = Number(document.getElementById('cmp-mrp').value) || 0;
+    const reward = Number(document.getElementById('cmp-reward').value) || 0;
+    const slots = Number(document.getElementById('cmp-slots').value) || 0;
+    const upiPct = Number(document.getElementById('cmp-upi-pct').value) || 60;
+    const coupPct = Number(document.getElementById('cmp-coup-pct').value) || 40;
+    const upiAmt = Math.round((reward * upiPct) / 100);
+    const coupAmt = reward - upiAmt;
+    const pool = upiAmt * slots;
+
+    document.getElementById('escrow-preview-box').innerHTML = `
+      <div><small style="color:var(--muted);">Customer Pays Now</small><div style="font-size:18px; font-weight:800;">₹${mrp}</div></div>
+      <div><small style="color:var(--muted);">UPI Cashback (${upiPct}%)</small><div style="font-size:18px; font-weight:800; color:var(--emerald);">₹${upiAmt}</div></div>
+      <div><small style="color:var(--muted);">Repeat Coupon (${coupPct}%)</small><div style="font-size:18px; font-weight:800; color:var(--blue);">₹${coupAmt}</div></div>
+      <div><small style="color:var(--muted);">Total Cashback Pool (${slots} units)</small><div style="font-size:18px; font-weight:800;">₹${pool}</div></div>
+    `;
+  };
+
+  window.publishCampaign = async function() {
+    const brandName = sessionStorage.getItem(BRAND_SESSION_KEY);
+    if (!brandName) return;
+
+    const name = document.getElementById('cmp-name').value.trim();
+    const category = document.getElementById('cmp-cat').value;
+    const mrp = Number(document.getElementById('cmp-mrp').value) || 0;
+    const reward = Number(document.getElementById('cmp-reward').value) || 0;
+    const slots = Number(document.getElementById('cmp-slots').value) || 0;
+    const couponCode = document.getElementById('cmp-code').value.trim();
+    const upiPct = Number(document.getElementById('cmp-upi-pct').value) || 60;
+    const couponPct = Number(document.getElementById('cmp-coup-pct').value) || 40;
+    const desc = document.getElementById('cmp-desc').value.trim();
+    const validPhotos = photoSlots.filter(p => p && p.trim().length > 0);
+
+    if (!name || !mrp || !reward || !slots || !desc) {
+      return alert('Please fill all compulsory (*) product details.');
+    }
+    if (!validPhotos.length) {
+      return alert('At least 1 product photo is compulsory!');
+    }
+
+    const db = getDB();
+    db.products = db.products || [];
+    db.products.unshift({
+      id: 'PRD-' + Math.floor(1000 + Math.random() * 9000),
+      brand: brandName,
+      name,
+      category,
+      price: mrp,
+      mrp,
+      discountAmt: 0,
+      deliveryCharge: 0,
+      reward,
+      upiPct,
+      couponPct,
+      couponCode,
+      slotsLeft: slots,
+      desc,
+      photos: validPhotos,
+      image: validPhotos[0],
+      status: 'PENDING_VERIFY'
+    });
+
+    await saveDB(db);
+    alert('Product submitted! It will appear on the Customer App as soon as Master Admin verifies it.');
+    switchBrandTab('campaigns');
+  };
+
+  function renderBrandCampaigns(myProds, myOrders) {
+    const tbody = document.getElementById('brand-campaigns-tbody');
+    if (!myProds.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No products listed yet. Click "+ Add Product" above.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = myProds.map(p => {
+      const sold = myOrders.filter(o => o.productName && o.productName.includes(p.name)).length;
+      const sales = sold * (Number(p.price) || 0);
+      const photoCount = (p.photos && p.photos.length) ? p.photos.length : 1;
+      const status = p.status || 'PENDING_VERIFY';
+      return `
+        <tr>
+          <td><strong>${p.name}</strong><br><small style="color:var(--muted);">${p.category} • ${photoCount} Photo(s)</small></td>
+          <td>₹${p.price} / ₹${p.reward}</td>
+          <td>${sold}</td>
+          <td><strong>₹${sales}</strong></td>
+          <td>${p.slotsLeft}</td>
+          <td><span class="badge ${status === 'LIVE' ? 'b-green' : status === 'PENDING_VERIFY' ? 'b-amber' : 'b-red'}">${status}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  window.saveCompanyPaymentLink = async function() {
+    const brandName = sessionStorage.getItem(BRAND_SESSION_KEY);
+    if (!brandName) return;
+    const db = getDB();
+    const b = (db.brands || []).find(x => x.name === brandName);
+    if (!b) return;
+    b.payLink = document.getElementById('b-direct-pay-link').value.trim();
+    b.upiId = document.getElementById('b-merchant-upi').value.trim();
+    await saveDB(db);
+    alert('Razorpay Payment Link & Merchant UPI saved!');
+    renderBrandDashboard();
+  };
+
+  window.copyMasterLink = function() {
+    const link = document.getElementById('master-payment-link-display').textContent;
+    navigator.clipboard.writeText(link);
+    alert('Master Payment Link copied: ' + link);
+  };
+
+  window.recordEscrowDeposit = async function() {
+    const brandName = sessionStorage.getItem(BRAND_SESSION_KEY);
+    const amt = Number(document.getElementById('escrow-amt').value) || 0;
+    const utr = document.getElementById('escrow-utr').value.trim();
+    if (!amt || !utr) return alert('Enter deposit amount and UTR ID');
+
+    const db = getDB();
+    db.ledger = db.ledger || [];
+    db.ledger.unshift({
+      time: new Date().toLocaleString(),
+      type: 'ESCROW_DEPOSIT',
+      detail: `${brandName} deposited ₹${amt} to TryBack Master Escrow (UTR: ${utr})`
+    });
+    await saveDB(db);
+    document.getElementById('escrow-utr').value = '';
+    alert('Escrow deposit recorded and sent to Master Admin!');
+  };
+
+  window.exportFullExcel = function() {
+    const brandName = sessionStorage.getItem(BRAND_SESSION_KEY);
+    const db = getDB();
+    const myOrders = (db.orders || []).filter(o => o.brand === brandName);
+
+    const rowsHtml = myOrders.map((o, idx) => {
+      const domInput = document.getElementById('trk-' + o.id);
+      const liveTrackingLink = domInput ? domInput.value.trim() : (o.trackingUrl || '');
+      const upiAmt = Math.round(((o.reward || 0) * (o.upiPct || 60)) / 100);
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${o.id}</td>
+          <td>${o.createdAt || ''}</td>
+          <td>${o.custName}</td>
+          <td>${o.phone}</td>
+          <td>${o.address || ''}</td>
+          <td>${o.productName}</td>
+          <td>${o.qty || 1}</td>
+          <td>${o.price || 0}</td>
+          <td>${o.deliveryFee || 0}</td>
+          <td>${o.paymentMode || ''} (${o.paymentStatus || ''})</td>
+          <td>${o.utrNumber || '-'}</td>
+          <td>${upiAmt}</td>
+          <td>${o.status}</td>
+          <td>${liveTrackingLink ? `<a href="${liveTrackingLink}">${liveTrackingLink}</a>` : 'Not Added'}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const excelHtml = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="UTF-8"></head>
+      <body>
+        <table border="1" cellspacing="0" cellpadding="6">
+          <thead>
+            <tr style="background-color:#0f172a; color:#ffffff; font-weight:bold;">
+              <th>S.No</th>
+              <th>Order ID</th>
+              <th>Order Date</th>
+              <th>Customer Name</th>
+              <th>Mobile Number</th>
+              <th>Full Delivery Address</th>
+              <th>Product Name</th>
+              <th>Qty</th>
+              <th>Product Amount (INR)</th>
+              <th>Delivery Charge (INR)</th>
+              <th>Payment Status</th>
+              <th>UPI UTR Number</th>
+              <th>Cashback Amount (INR)</th>
+              <th>Order Status</th>
+              <th>Delivery Tracking Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml || '<tr><td colspan="15">No orders found</td></tr>'}
+          </tbody>
+        </table>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob(['\ufeff', excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${brandName.replace(/\s+/g, '_')}_Orders_Report.xls`;
+    a.click();
+  };
+
+  const savedBrand = sessionStorage.getItem(BRAND_SESSION_KEY);
+  if (savedBrand) {
+    enterDashboard(savedBrand);
+  }
+</script>
+</body>
+</html>

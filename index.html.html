@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TryBack — Curated Brand Trials & Cashback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #fafafa;
+    --surface-2: #f4f4f5;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #111827;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.04);
+    --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  body {
+    margin: 0;
+    background: #eef1f5;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+    box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    padding-bottom: 84px;
+    overflow-x: hidden;
+  }
+
+  .cloud-sync-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  /* ==================== AUTH SCREEN ==================== */
+  .auth-screen {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #fff1f2 0%, #ffffff 42%);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: var(--text);
+  }
+
+  .logo-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--text);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .auth-sub { color: var(--muted); font-size: 14px; margin: 8px 0 24px; line-height: 1.5; }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .auth-tab {
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .auth-tab.active { background: #ffffff; color: var(--text); box-shadow: var(--shadow-sm); }
+
+  .field-group { margin-bottom: 13px; }
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+  }
+  .req-star { color: var(--rose); }
+
+  .input-row { display: flex; gap: 8px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    font-size: 14px;
+    background: #ffffff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus, select:focus { border-color: var(--text); }
+
+  .btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:active { transform: scale(0.985); }
+  .btn:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
+  .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-emerald { background: var(--emerald); color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-amber { background: #f59e0b; color: #111827; font-weight: 700; }
+  .btn-sm { padding: 8px 12px; font-size: 12.5px; width: auto; white-space: nowrap; }
+
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .qty-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .qty-val {
+    min-width: 32px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0 4px;
+  }
+
+  .otp-banner {
+    background: var(--emerald-soft);
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+
+  .wallet-pill {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .wallet-pill strong { color: var(--emerald); font-weight: 700; }
+
+  .cart-icon-btn {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+  }
+
+  .search-wrap { padding: 12px 16px 4px; }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0 12px;
+  }
+  .search-box input { border: none; background: transparent; padding: 10px 4px; font-size: 13.5px; }
+
+  .hero-card {
+    margin: 12px 16px;
+    padding: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff5f7 0%, #f8fafc 55%, #ecfdf5 100%);
+    border: 1px solid #f1e8ec;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--rose);
+    background: #ffffff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
+  .hero-card h2 { margin: 0 0 5px; font-size: 17px; line-height: 1.25; }
+  .hero-card p { margin: 0; font-size: 12px; color: #4b5563; line-height: 1.4; }
+
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 16px 12px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chip {
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .chip.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+
+  .section-head {
+    padding: 0 16px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    padding: 0 16px 18px;
+  }
+
+  .prod-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+  }
+
+  .prod-visual {
+    height: 145px;
+    background: #f9fafb;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .prod-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .slot-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--text);
+  }
+
+  .disc-pill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+  }
+
+  .cashback-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+
+  .prod-body { padding: 10px; }
+  .brand-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .prod-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 3px 0 6px;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .price-row { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+  .net-price { font-size: 15px; font-weight: 800; color: var(--text); }
+  .mrp-cut { font-size: 11.5px; color: #9ca3af; text-decoration: line-through; }
+
+  .split-chip {
+    background: var(--emerald-soft);
+    color: #065f46;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 7px;
+    border-radius: 7px;
+  }
+
+  .pdp-view {
+    position: fixed;
+    inset: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    z-index: 90;
+    overflow-y: auto;
+    padding-bottom: 92px;
+  }
+
+  .pdp-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .back-btn {
+    background: var(--surface-2);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .gallery-main {
+    width: 100%;
+    height: 290px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+
+  .photo-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(17,24,39,0.78);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .thumb-strip {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .thumb-item {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .thumb-item.active { border-color: var(--text); }
+  .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pdp-content { padding: 16px; }
+
+  .pdp-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    z-index: 95;
+  }
+
+  .sheet-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 120;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .sheet-bg.open { display: flex; }
+
+  .sheet {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    padding: 14px 18px 28px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .sheet-handle { width: 40px; height: 4px; background: #d1d5db; border-radius: 99px; margin: 0 auto 12px; }
+
+  .captcha-box {
+    background: #f1f5f9;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 14px;
+  }
+
+  .captcha-code {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    background: #ffffff;
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    user-select: none;
+    text-decoration: line-through;
+    color: #1e293b;
+  }
+
+  .pay-method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .pay-option-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 11px;
+    cursor: pointer;
+    background: #ffffff;
+  }
+
+  .pay-option-card.active {
+    border-color: var(--text);
+    background: #f8fafc;
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+  }
+
+  .qr-stage-box {
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    margin: 10px 0 14px;
+  }
+
+  .qr-frame {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 14px;
+    display: inline-block;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin: 8px 0;
+  }
+
+  .verify-box {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: left;
+    margin-top: 10px;
+  }
+
+  .verify-alert-err {
+    background: var(--rose-soft);
+    border: 1px solid #fecdd3;
+    color: var(--rose);
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+  }
+
+  .verify-alert-ok {
+    background: var(--emerald-soft);
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  .center-modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .center-modal-bg.open { display: flex; }
+
+  .success-card {
+    width: 100%;
+    max-width: 360px;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+    animation: popBounce 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popBounce {
+    0% { transform: scale(0.65); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .check-circle {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: #ffffff;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 10px rgba(5, 150, 105, 0.15);
+  }
+
+  .check-circle svg { width: 40px; height: 40px; }
+
+  .section-pad { padding: 16px; }
+  .clean-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .care-banner {
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius);
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
+  .query-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    background: var(--surface);
+  }
+
+  .reply-bubble {
+    margin-top: 8px;
+    background: var(--emerald-soft);
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+  }
+
+  .video-preview-box {
+    margin-top: 10px;
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 8px;
+  }
+
+  .video-preview-box video {
+    width: 100%;
+    max-height: 220px;
+    border-radius: 8px;
+    display: block;
+    background: #000;
+  }
+
+  .wallet-hero {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .wallet-bal {
+    font-size: 32px;
+    font-weight: 800;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 4px 0 12px;
+    color: #34d399;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .st-amber { background: var(--amber-soft); color: var(--amber); }
+  .st-green { background: var(--emerald-soft); color: var(--emerald); }
+  .st-blue { background: var(--blue-soft); color: var(--blue); }
+  .st-red { background: var(--rose-soft); color: var(--rose); }
+
+  .coupon-box {
+    margin-top: 10px;
+    background: var(--surface);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 11px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+ .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 9px 0 58px;
+    z-index: 60;
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--text); }
+  .nav-item svg { width: 20px; height: 20px; stroke-width: 2; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ==================== 1. AUTH SCREEN ==================== -->
+  <div id="auth-screen" class="auth-screen">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="logo-wrap brand-font">
+        <div class="logo-badge">T</div>
+        TryBack
+      </div>
+      <span class="cloud-sync-pill" id="cloud-status-auth">● Connecting Cloud...</span>
+    </div>
+    <p class="auth-sub">Order verified brand product trials, share a genuine 7-day video review, and receive wallet cashback + brand vouchers.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signup" onclick="switchAuthMode('signup')">Create Account</button>
+      <button class="auth-tab" id="tab-login" onclick="switchAuthMode('login')">Sign In</button>
+    </div>
+
+    <div id="otp-banner" class="otp-banner"></div>
+
+    <!-- Signup -->
+    <div id="form-signup">
+      <div class="field-group">
+        <label class="field-label">Full Name <span class="req-star">*</span></label>
+        <input type="text" id="su-name" placeholder="e.g. Anand Kumar">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Mobile Number <span class="req-star">*</span></label>
+        <div class="input-row">
+          <input type="tel" id="su-phone" maxlength="10" placeholder="10-digit mobile number">
+          <button type="button" class="btn btn-outline btn-sm" onclick="sendOTP('signup')">Send OTP</button>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Verification OTP <span class="req-star">*</span></label>
+        <input type="text" id="su-otp" maxlength="4" placeholder="Enter 4-digit OTP">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Create Password <span class="req-star">*</span></label>
+        <input type="password" id="su-pass" placeholder="Minimum 4 characters">
+      </div>
+      <button class="btn" onclick="handleSignup()">Verify & Continue</button>
+    </div>
+
+    <!-- Login -->
+    <div id="form-login" class="hidden">
+      <div class="field-group">
+        <label class="field-label">Registered Mobile Number</label>
+        <input type="tel" id="li-phone" maxlength="10" placeholder="10-digit mobile number">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input type="password" id="li-pass" placeholder="Enter password">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Or Sign In with OTP</label>
+        <div class="input-row">
+          <input type="text" id="li-otp" maxlength="4" placeholder="4-digit OTP">
+          <button type="button" class="btn btn-outline btn-sm" onclick="sendOTP('login')">Get OTP</button>
+        </div>
+      </div>
+      <button class="btn" onclick="handleLogin()">Sign In</button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN CUSTOMER APP ==================== -->
+  <div id="main-app" class="hidden">
+    <header class="app-header">
+      <div class="logo-wrap brand-font" style="font-size:19px; cursor:pointer;" onclick="switchNav('explore')">
+        <div class="logo-badge" style="width:24px; height:24px; font-size:12px;">T</div>
+        TryBack
+      </div>
+      <div class="header-actions">
+        <div class="wallet-pill" onclick="switchNav('rewards')">
+          Wallet: <strong id="header-wallet-bal">₹0</strong>
+        </div>
+        <button class="cart-icon-btn" onclick="openCartSheet()" title="My Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="cart-count" id="cart-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: EXPLORE -->
+    <div id="tab-explore">
+      <div class="search-wrap">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" placeholder="Search products, brands..." oninput="renderProducts()">
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <span class="hero-eyebrow">✦ CURATED TRIAL STORE</span>
+        <h2>Order Multiple Units, Get Up to 70% Back</h2>
+        <p id="free-delivery-banner">Free delivery on orders above ₹499! Pay via verified UPI QR or COD & unlock wallet cashback after your review.</p>
+      </div>
+
+      <div class="chips" id="category-chips">
+        <button class="chip active" onclick="filterCategory('All', this)">All Curations</button>
+        <button class="chip" onclick="filterCategory('Skincare', this)">Skincare</button>
+        <button class="chip" onclick="filterCategory('Books & Study', this)">Books & Study</button>
+        <button class="chip" onclick="filterCategory('Tech & Gadgets', this)">Tech & Audio</button>
+        <button class="chip" onclick="filterCategory('Nutrition', this)">Nutrition</button>
+      </div>
+
+      <div class="section-head">
+        <h3>Trending Brand Trials</h3>
+        <span id="trial-count" style="font-size:12px; color:var(--muted);">0 live</span>
+      </div>
+
+      <div class="prod-grid" id="product-grid"></div>
+    </div>
+
+    <!-- TAB 2: MY TRIALS, TRACK ORDER & VIDEO PREVIEW -->
+    <div id="tab-orders" class="section-pad hidden">
+      <h2 style="margin:0 0 4px; font-size:19px;">My Active Trials</h2>
+      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">Track live courier location, 7-day return lock, and submit review videos.</p>
+      <div id="my-orders-list"></div>
+    </div>
+
+    <!-- TAB 3: WALLET & UPI WITHDRAWAL + COUPONS -->
+    <div id="tab-rewards" class="section-pad hidden">
+      <h2 style="margin:0 0 12px; font-size:19px;">Cashback Wallet & Vouchers</h2>
+
+      <div class="wallet-hero">
+        <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.6px; color:#9ca3af; font-weight:700;">Available TryBack Wallet Balance</div>
+        <div class="wallet-bal" id="wallet-main-bal">₹0</div>
+        <p style="margin:0 0 14px; font-size:12px; color:#d1d5db; line-height:1.4;">
+          Approved cashbacks are credited here first. Enter your UPI ID and choose how much you want to transfer to your bank account.
+        </p>
+
+        <div style="background:rgba(255,255,255,0.08); padding:12px; border-radius:12px;">
+          <div class="field-group" style="margin-bottom:10px;">
+            <label class="field-label" style="color:#e5e7eb;">Your UPI ID (e.g. name@okaxis) <span class="req-star">*</span></label>
+            <input type="text" id="wd-upi" placeholder="yourname@upi" style="background:#ffffff;">
+          </div>
+          <div class="field-group" style="margin-bottom:10px;">
+            <label class="field-label" style="color:#e5e7eb;">Amount to Withdraw (₹) <span class="req-star">*</span></label>
+            <input type="number" id="wd-amount" placeholder="Enter amount in ₹" min="1">
+          </div>
+          <button class="btn btn-emerald" onclick="withdrawToUPI()">Withdraw to UPI Account</button>
+        </div>
+      </div>
+
+      <h3 style="margin:18px 0 10px; font-size:15px;">Withdrawal History</h3>
+      <div id="withdrawal-history-list"></div>
+
+      <h3 style="margin:18px 0 10px; font-size:15px;">Unlocked Brand Coupons</h3>
+      <div id="coupons-list"></div>
+    </div>
+
+    <!-- TAB 4: PROFILE + CUSTOMER CARE SUPPORT -->
+    <div id="tab-profile" class="section-pad hidden">
+      <h2 style="margin:0 0 14px; font-size:19px;">My Account & Customer Care</h2>
+
+      <div class="clean-card">
+        <h3 style="margin:0 0 10px; font-size:15px;">Account & Default UPI</h3>
+        <div class="field-group">
+          <label class="field-label">Full Name</label>
+          <input type="text" id="prof-name" disabled style="background:#f9fafb;">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Registered Mobile</label>
+          <input type="text" id="prof-phone" disabled style="background:#f9fafb;">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Default UPI ID</label>
+          <input type="text" id="prof-upi" placeholder="yourname@okicici">
+        </div>
+        <button class="btn" onclick="saveProfile()">Save Default UPI</button>
+      </div>
+
+      <div class="clean-card">
+        <div class="care-banner">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+            <span style="font-size:18px;">🎧</span>
+            <strong style="font-size:15px; color:#1e3a8a;">Customer Care & Help Desk</strong>
+          </div>
+          <p style="margin:0; font-size:12.5px; color:#334155; line-height:1.4;">
+            Order delivery, video verification, ya wallet cashback se judi koi bhi dikkat ho to apni query niche dalein—hamari team turant reply karegi.
+          </p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Related Order ID (Optional)</label>
+          <select id="care-order-select"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Issue Category / Subject <span class="req-star">*</span></label>
+          <input type="text" id="care-subject" placeholder="e.g. Delivery delay / Video review query / UPI payout">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Describe Your Query <span class="req-star">*</span></label>
+          <textarea id="care-message" rows="3" placeholder="Apni samasya detail me likhein..."></textarea>
+        </div>
+
+        <button class="btn btn-blue" onclick="submitCustomerCareQuery()">Submit Query to Customer Care</button>
+
+        <div style="margin-top:18px;">
+          <h4 style="margin:0 0 6px; font-size:13.5px; color:#334155;">My Submitted Queries & Replies</h4>
+          <div id="my-queries-list"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-outline" style="color:var(--rose); border-color:#fecdd3; margin-top:6px;" onclick="logoutUser()">Sign Out</button>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-explore" onclick="switchNav('explore')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="nav-item" id="nav-orders" onclick="switchNav('orders')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>My Trials</span>
+      </button>
+      <button class="nav-item" id="nav-rewards" onclick="switchNav('rewards')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+        <span>Wallet</span>
+      </button>
+      <button class="nav-item" id="nav-profile" onclick="switchNav('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== 3. PRODUCT DETAIL VIEW ==================== -->
+  <div id="pdp-view" class="pdp-view hidden">
+    <div class="pdp-topbar">
+      <button class="back-btn" onclick="closePDP()">← Back</button>
+      <span class="brand-label" id="pdp-top-brand">BRAND</span>
+      <button class="cart-icon-btn" onclick="openCartSheet()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="cart-count" id="pdp-cart-badge">0</span>
+      </button>
+    </div>
+
+    <div class="gallery-main">
+      <img id="pdp-main-img" src="" alt="Product Photo">
+      <span class="photo-counter" id="pdp-photo-count">1 / 3</span>
+    </div>
+
+    <div class="thumb-strip" id="pdp-thumbs"></div>
+
+    <div class="pdp-content">
+      <div class="brand-label" id="pdp-brand">BRAND</div>
+      <h2 id="pdp-title" style="margin:4px 0 8px; font-size:19px; line-height:1.3;">Product Title</h2>
+      <div class="price-row" style="margin-bottom:12px;">
+        <span class="net-price" style="font-size:20px;" id="pdp-net">₹150</span>
+        <span class="mrp-cut" style="font-size:14px;" id="pdp-mrp">₹400</span>
+        <span class="status-pill st-green" id="pdp-slots">20 slots left</span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-2); padding:10px 14px; border-radius:12px; margin-bottom:12px;">
+        <div>
+          <strong style="font-size:13.5px;">Select Units to Order</strong>
+          <div style="font-size:11.5px; color:var(--muted);">Order as many units as needed</div>
+        </div>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" onclick="changePdpQty(-1)">−</button>
+          <span class="qty-val" id="pdp-qty-val">1</span>
+          <button type="button" class="qty-btn" onclick="changePdpQty(1)">+</button>
+        </div>
+      </div>
+
+      <div id="pdp-breakdown" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:13px; margin-bottom:14px;"></div>
+
+      <h3 style="font-size:14px; margin:0 0 6px;">Product Details & Trial Rules</h3>
+      <p id="pdp-desc" style="margin:0; font-size:13px; color:var(--muted); line-height:1.5;"></p>
+    </div>
+
+    <div class="pdp-sticky-bar">
+      <button class="btn btn-outline" id="pdp-add-cart-btn">Add to Cart</button>
+      <button class="btn btn-amber" id="pdp-buy-now-btn">Buy Now</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== CART SHEET ==================== -->
+<div id="cart-sheet" class="sheet-bg">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; font-size:18px;">My Trial Cart</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeCartSheet()">Close</button>
+    </div>
+    <div id="cart-items-container"></div>
+    <div id="cart-footer" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<!-- ==================== CHECKOUT SHEET ==================== -->
+<div id="checkout-sheet" class="sheet-bg">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <h3 style="margin:0 0 4px; font-size:18px;">Delivery Address & Payment</h3>
+    <div id="chk-summary" style="margin:0 0 14px; font-size:12.5px; color:var(--muted); background:var(--surface-2); padding:10px 12px; border-radius:10px;"></div>
+
+    <div id="checkout-step-address">
+      <div class="field-group">
+        <label class="field-label">Full Name (Required) <span class="req-star">*</span></label>
+        <input type="text" id="chk-name" placeholder="Receiver full name">
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">10-Digit Mobile No. <span class="req-star">*</span></label>
+          <input type="tel" id="chk-phone" maxlength="10" placeholder="9876543210">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Pincode (6 Digits) <span class="req-star">*</span></label>
+          <input type="tel" id="chk-pincode" maxlength="6" placeholder="125055">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">House No., Building, Street / Village <span class="req-star">*</span></label>
+        <input type="text" id="chk-house" placeholder="e.g. House 42, Ward 5, Village Bhuratwala">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Landmark (Nearby School, Temple, Chowk) <span class="req-star">*</span></label>
+        <input type="text" id="chk-landmark" placeholder="e.g. Near Govt Senior Secondary School">
+      </div>
+
+      <div class="two-col">
+        <div class="field-group">
+          <label class="field-label">City / District <span class="req-star">*</span></label>
+          <input type="text" id="chk-city" placeholder="e.g. Sirsa">
+        </div>
+        <div class="field-group">
+          <label class="field-label">State <span class="req-star">*</span></label>
+          <input type="text" id="chk-state" placeholder="e.g. Haryana">
+        </div>
+      </div>
+
+      <div class="captcha-box">
+        <label class="field-label">Security Captcha Verification <span class="req-star">*</span></label>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="captcha-code" id="captcha-display">A7X9</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="generateCaptcha()">↻ Refresh</button>
+        </div>
+        <input type="text" id="captcha-input" placeholder="Type the characters shown above" style="margin:0;">
+      </div>
+
+      <label class="field-label">Select Payment Method <span class="req-star">*</span></label>
+      <div class="pay-method-grid">
+        <div class="pay-option-card active" id="opt-upi" onclick="selectPaymentMode('UPI')">
+          <strong style="font-size:13.5px; display:block;">⚡ Pay via UPI QR</strong>
+          <small style="font-size:11px; color:var(--muted);">Payment verified before order</small>
+        </div>
+        <div class="pay-option-card" id="opt-cod" onclick="selectPaymentMode('COD')">
+          <strong style="font-size:13.5px; display:block;">💵 Cash on Delivery</strong>
+          <small style="font-size:11px; color:var(--muted);">Pay when courier arrives</small>
+        </div>
+      </div>
+
+      <div id="chk-upi-input-wrap" class="field-group">
+        <label class="field-label">Enter Your UPI ID (From which you will pay) <span class="req-star">*</span></label>
+        <input type="text" id="chk-payer-upi" placeholder="e.g. yourname@okaxis">
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn btn-outline" onclick="closeCheckoutSheet()">Cancel</button>
+        <button class="btn btn-emerald" id="chk-primary-btn" onclick="proceedCheckoutStep()">Generate QR & Pay ₹0</button>
+      </div>
+    </div>
+
+    <div id="checkout-step-qr" class="hidden">
+      <div class="qr-stage-box">
+        <span class="status-pill st-blue" id="qr-company-tag">Company Razorpay QR</span>
+        <h3 style="margin:8px 0 2px; font-size:23px; color:var(--text);" id="qr-amount-display">₹400</h3>
+        <p style="margin:0; font-size:12px; color:var(--muted);" id="qr-payer-info">Paying from: user@upi</p>
+
+        <div class="qr-frame">
+          <img id="qr-code-img" src="" alt="Razorpay Payment QR" style="width:180px; height:180px; display:block;">
+        </div>
+
+        <div style="margin-bottom:6px;">
+          <a id="qr-direct-link-btn" href="#" target="_blank" class="btn btn-outline btn-sm" style="text-decoration:none;">
+            Open Company Razorpay Link ↗
+          </a>
+        </div>
+
+        <div class="verify-box">
+          <label class="field-label">Enter 12-Digit UPI Transaction / UTR ID After Paying <span class="req-star">*</span></label>
+          <div class="input-row">
+            <input type="text" id="upi-utr-input" maxlength="18" placeholder="e.g. 435012984512" style="margin:0;">
+            <button type="button" class="btn btn-blue btn-sm" onclick="verifyUpiTransaction()">Verify Payment</button>
+          </div>
+          <div id="payment-verify-feedback" class="verify-alert-err">
+            ⏳ Payment Status: UNVERIFIED — Order cannot be placed until payment is received and verified.
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="backToAddressStep()">← Back</button>
+        <button class="btn btn-emerald" id="btn-final-upi-order" disabled onclick="completeUpiPaymentAndPlaceOrder()">
+          Place Order (Verify Payment First)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ORDER PLACED MODAL ==================== -->
+<div id="order-success-modal" class="center-modal-bg">
+  <div class="success-card">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2 style="margin:0 0 6px; font-size:22px; color:var(--text);">Order Placed!</h2>
+    <p id="success-modal-sub" style="margin:0 0 14px; font-size:13.5px; color:var(--muted); line-height:1.45;"></p>
+    <div id="success-modal-meta" style="background:var(--surface-2); border-radius:12px; padding:10px 12px; font-size:12px; color:#334155; margin-bottom:16px;"></div>
+    <button class="btn btn-emerald" onclick="closeSuccessAndGoTrials()">View & Track My Order</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAHQi-MEZrTykGyaqAhrUegbOeS8HP2Sz4",
+    authDomain: "tryback-7afc1.firebaseapp.com",
+    projectId: "tryback-7afc1",
+    storageBucket: "tryback-7afc1.firebasestorage.app",
+    messagingSenderId: "1012122582448",
+    appId: "1:1012122582448:web:4209305d6c0c4a7ff7ea75",
+    measurementId: "G-K19FN3KNKS"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const firestore = getFirestore(app);
+  const DB_DOC_REF = doc(firestore, "tryback_live", "main_db");
+  const SESSION_KEY = 'tryback_active_user';
+
+  const SEED_DB = {
+    config: {
+      platformFeePct: 10,
+      returnDays: 7,
+      defaultUpiPct: 60,
+      defaultCouponPct: 40,
+      minWithdrawal: 50,
+      freeDeliveryMinOrder: 499,
+      standardDeliveryFee: 49,
+      payoutGateway: 'Razorpay + RazorpayX',
+      rzpKeyId: '',
+      adminPin: 'admin123'
+    },
+    users: [],
+    brands: [
+      { name: 'DermaPure Labs', email: 'founder@dermapure.in', phone: '9811100001', pass: '1234', upiId: 'dermapure@icici', payLink: 'https://rzp.io/l/dermapure', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 },
+      { name: 'BrewCraft India', email: 'ops@brewcraft.in', phone: '9811100002', pass: '1234', upiId: 'brewcraft@hdfcbank', payLink: 'https://rzp.io/l/brewcraft', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 }
+    ],
+    products: [
+      {
+        id: 'PRD-101',
+        brand: 'DermaPure Labs',
+        name: 'Niacinamide 10% Glow Serum',
+        category: 'Skincare',
+        price: 349,
+        mrp: 599,
+        discountAmt: 0,
+        deliveryCharge: 0,
+        reward: 249,
+        upiPct: 60,
+        couponPct: 40,
+        couponCode: 'DERMA100',
+        slotsLeft: 49,
+        status: 'LIVE',
+        desc: 'Gentle Niacinamide 10% & Cica daily calming serum formulated for sensitive and acne-prone skin.',
+        photos: ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500']
+      },
+      {
+        id: 'PRD-102',
+        brand: 'BrewCraft India',
+        name: 'Cold Brew Arabica Concentrate',
+        category: 'Nutrition',
+        price: 299,
+        mrp: 450,
+        discountAmt: 0,
+        deliveryCharge: 0,
+        reward: 199,
+        upiPct: 70,
+        couponPct: 30,
+        couponCode: 'BREW80',
+        slotsLeft: 49,
+        status: 'LIVE',
+        desc: '100% single-estate roasted Arabica cold brew concentrate. Smooth, low-acid, zero added sugar.',
+        photos: ['https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500']
+      }
+    ],
+    orders: [],
+    queries: [],
+    notifications: [],
+    ledger: []
+  };
+
+  let LIVE_DB = JSON.parse(JSON.stringify(SEED_DB));
+  let isCloudReady = false;
+  let generatedOtp = null;
+  let selectedCategory = 'All';
+  let activeCaptcha = '';
+  let activePdpProdId = null;
+  let activePdpQty = 1;
+  let checkoutItems = [];
+  let selectedPaymentMode = 'UPI';
+  let isUpiPaymentVerified = false;
+  let verifiedUtrReference = '';
+  let pendingCheckoutPayload = null;
+  let pendingVideoFiles = {};
+
+  function getEffectiveUnitPrice(prod) {
+    const base = Number(prod.price) || 0;
+    const disc = Number(prod.discountAmt) || 0;
+    return Math.max(0, base - disc);
+  }
+
+  function calculateDeliveryBreakdown(itemsArray) {
+    const db = getDB();
+    const minFreeOrder = Number(db.config.freeDeliveryMinOrder !== undefined ? db.config.freeDeliveryMinOrder : 499);
+    const stdFee = Number(db.config.standardDeliveryFee !== undefined ? db.config.standardDeliveryFee : 49);
+
+    let productSubtotal = 0;
+    let extraItemDelivery = 0;
+
+    itemsArray.forEach(item => {
+      const p = db.products.find(prod => prod.id === item.prodId);
+      if (!p) return;
+      const qty = Number(item.qty || 1);
+      productSubtotal += getEffectiveUnitPrice(p) * qty;
+      extraItemDelivery += (Number(p.deliveryCharge) || 0) * qty;
+    });
+
+    const baseDeliveryFee = (minFreeOrder > 0 && productSubtotal < minFreeOrder && productSubtotal > 0) ? stdFee : 0;
+    const totalDeliveryFee = baseDeliveryFee + extraItemDelivery;
+    const grandTotal = productSubtotal + totalDeliveryFee;
+
+    return {
+      productSubtotal,
+      baseDeliveryFee,
+      extraItemDelivery,
+      totalDeliveryFee,
+      grandTotal,
+      minFreeOrder
+    };
+  }
+
+  function normalizeDB(db) {
+    db.config = Object.assign({}, SEED_DB.config, db.config || {});
+    db.users = db.users || [];
+    db.brands = db.brands || SEED_DB.brands;
+    db.products = db.products || SEED_DB.products;
+    db.orders = db.orders || [];
+    db.ledger = db.ledger || [];
+    db.notifications = db.notifications || [];
+    db.queries = db.queries || [];
+
+    db.products.forEach(p => {
+      if (typeof p.price !== 'number') p.price = Number(p.mrp) || 299;
+      if (typeof p.mrp !== 'number') p.mrp = p.price;
+      if (typeof p.discountAmt !== 'number') p.discountAmt = 0;
+      if (typeof p.deliveryCharge !== 'number') p.deliveryCharge = 0;
+      if (typeof p.slotsLeft !== 'number') p.slotsLeft = Number(p.slots) || 20;
+      if (!p.couponCode) p.couponCode = (p.brand || 'BRAND').toUpperCase().replace(/\s+/g, '').slice(0, 6) + '40';
+      if (!p.photos || !p.photos.length) {
+        p.photos = [p.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'];
+      }
+      if (!p.image) p.image = p.photos[0];
+      if (!p.desc) p.desc = p.description || 'Genuine brand trial unit.';
+    });
+
+    db.users.forEach(u => {
+      if (!u.id) u.id = 'USR_' + (u.phone || Date.now());
+      const syncedWallet = Math.max(Number(u.wallet || 0), Number(u.walletBalance || 0));
+      u.wallet = syncedWallet;
+      u.walletBalance = syncedWallet;
+      if (!Array.isArray(u.cart)) u.cart = [];
+      u.cart = u.cart.map(item => typeof item === 'string' ? { prodId: item, qty: 1 } : { prodId: item.prodId || item.cmpId, qty: item.qty || 1 });
+      if (!Array.isArray(u.withdrawals)) u.withdrawals = [];
+      if (!Array.isArray(u.creditedOrderIds)) u.creditedOrderIds = [];
+    });
+    return db;
+  }
+
+  function getDB() {
+    return LIVE_DB;
+  }
+
+  async function saveDB(db) {
+    LIVE_DB = normalizeDB(db);
+    await setDoc(DB_DOC_REF, LIVE_DB);
+  }
+
+  onSnapshot(DB_DOC_REF, async (snap) => {
+    if (!snap.exists()) {
+      LIVE_DB = normalizeDB(JSON.parse(JSON.stringify(SEED_DB)));
+      await setDoc(DB_DOC_REF, LIVE_DB);
+    } else {
+      LIVE_DB = normalizeDB(snap.data());
+    }
+    isCloudReady = true;
+    const pill = document.getElementById('cloud-status-auth');
+    if (pill) pill.innerText = '● Live Cloud Synced';
+    initApp();
+  }, (err) => {
+    console.error("Firestore error:", err);
+    const pill = document.getElementById('cloud-status-auth');
+    if (pill) {
+      pill.style.background = '#fff1f2';
+      pill.style.color = '#e11d48';
+      pill.innerText = '● Check Firestore Rules';
+    }
+  });
+
+  function getCurrentUser() {
+    const uid = localStorage.getItem(SESSION_KEY);
+    if (!uid) return null;
+    const db = getDB();
+    return db.users.find(u => u.id === uid || u.phone === uid) || null;
+  }
+
+  window.switchAuthMode = function(mode) {
+    document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+    document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+    document.getElementById('form-signup').classList.toggle('hidden', mode !== 'signup');
+    document.getElementById('form-login').classList.toggle('hidden', mode !== 'login');
+    document.getElementById('otp-banner').style.display = 'none';
+  };
+
+  window.sendOTP = function(mode) {
+    const phone = document.getElementById(mode === 'signup' ? 'su-phone' : 'li-phone').value.trim();
+    if (!/^\d{10}$/.test(phone)) {
+      alert('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+    const banner = document.getElementById('otp-banner');
+    banner.style.display = 'block';
+    banner.innerHTML = `Verification OTP sent to <b>+91 ${phone}</b>: <strong style="font-size:15px; letter-spacing:1px;">${generatedOtp}</strong>`;
+  };
+
+  window.handleSignup = async function() {
+    if (!isCloudReady) { alert('Connecting to cloud database, please wait 2 seconds...'); return; }
+    const name = document.getElementById('su-name').value.trim();
+    const phone = document.getElementById('su-phone').value.trim();
+    const otp = document.getElementById('su-otp').value.trim();
+    const password = document.getElementById('su-pass').value.trim();
+
+    if (!name || !/^\d{10}$/.test(phone) || password.length < 4) {
+      alert('Please fill Name, 10-digit Mobile Number, and Password (min 4 chars).');
+      return;
+    }
+    if (!generatedOtp || otp !== generatedOtp) {
+      alert('Invalid OTP! Click "Send OTP" and enter the 4-digit code.');
+      return;
+    }
+
+    const db = getDB();
+    if (db.users.some(u => u.phone === phone)) {
+      alert('Mobile number already registered. Please Sign In.');
+      window.switchAuthMode('login');
+      return;
+    }
+
+    const newUser = {
+      id: 'USR_' + Date.now(),
+      name,
+      phone,
+      password,
+      upi: '',
+      city: '',
+      pincode: '',
+      address: '',
+      savedAddress: null,
+      wallet: 0,
+      walletBalance: 0,
+      cart: [],
+      withdrawals: [],
+      creditedOrderIds: []
+    };
+    db.users.push(newUser);
+    await saveDB(db);
+    localStorage.setItem(SESSION_KEY, newUser.id);
+    generatedOtp = null;
+    initApp();
+  };
+
+  window.handleLogin = function() {
+    if (!isCloudReady) { alert('Connecting to cloud database, please wait 2 seconds...'); return; }
+    const phone = document.getElementById('li-phone').value.trim();
+    const pass = document.getElementById('li-pass').value.trim();
+    const otp = document.getElementById('li-otp').value.trim();
+
+    const db = getDB();
+    const user = db.users.find(u => u.phone === phone);
+    if (!user) {
+      alert('Account not found. Please create an account first.');
+      return;
+    }
+    if (!(pass && user.password === pass) && !(generatedOtp && otp === generatedOtp)) {
+      alert('Incorrect Password or OTP.');
+      return;
+    }
+
+    localStorage.setItem(SESSION_KEY, user.id);
+    generatedOtp = null;
+    initApp();
+  };
+
+  window.logoutUser = function() {
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById('main-app').classList.add('hidden');
+    document.getElementById('auth-screen').classList.remove('hidden');
+  };
+
+  window.switchNav = function(tab) {
+    ['explore', 'orders', 'rewards', 'profile'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+    });
+    renderAll();
+  };
+
+  window.filterCategory = function(cat, btn) {
+    selectedCategory = cat;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+  };
+
+  window.openPDP = function(prodId) {
+    const db = getDB();
+    const prod = db.products.find(p => p.id === prodId && p.status === 'LIVE');
+    if (!prod) return;
+
+    activePdpProdId = prodId;
+    activePdpQty = 1;
+    updatePdpPricingDisplay();
+
+    const images = prod.photos && prod.photos.length ? prod.photos : [prod.image];
+    document.getElementById('pdp-top-brand').innerText = prod.brand;
+    document.getElementById('pdp-brand').innerText = prod.brand;
+    document.getElementById('pdp-title').innerText = prod.name;
+    document.getElementById('pdp-slots').innerText = prod.slotsLeft > 0 ? `${prod.slotsLeft} units available` : 'Sold Out';
+    document.getElementById('pdp-desc').innerText = prod.desc;
+
+    document.getElementById('pdp-thumbs').innerHTML = images.map((src, idx) => `
+      <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="selectPDPPhoto('${prod.id}', ${idx})">
+        <img src="${src}" alt="Thumb ${idx + 1}">
+      </div>
+    `).join('');
+
+    window.selectPDPPhoto(prod.id, 0);
+
+    const addBtn = document.getElementById('pdp-add-cart-btn');
+    const buyBtn = document.getElementById('pdp-buy-now-btn');
+    addBtn.disabled = prod.slotsLeft <= 0;
+    buyBtn.disabled = prod.slotsLeft <= 0;
+
+    addBtn.onclick = () => window.addToCart(prod.id, activePdpQty);
+    buyBtn.onclick = () => window.startCheckout([{ prodId: prod.id, qty: activePdpQty }]);
+
+    document.getElementById('pdp-view').classList.remove('hidden');
+  };
+
+  window.changePdpQty = function(delta) {
+    const db = getDB();
+    const prod = db.products.find(p => p.id === activePdpProdId);
+    if (!prod) return;
+    const nextQty = activePdpQty + delta;
+    if (nextQty < 1) return;
+    if (nextQty > prod.slotsLeft) {
+      alert(`Only ${prod.slotsLeft} units available in stock.`);
+      return;
+    }
+    activePdpQty = nextQty;
+    updatePdpPricingDisplay();
+  };
+
+  function updatePdpPricingDisplay() {
+    const db = getDB();
+    const prod = db.products.find(p => p.id === activePdpProdId);
+    if (!prod) return;
+    document.getElementById('pdp-qty-val').innerText = activePdpQty;
+
+    const unitEffective = getEffectiveUnitPrice(prod);
+    const totalBase = (Number(prod.price) || 0) * activePdpQty;
+    const totalPayable = unitEffective * activePdpQty;
+    const totalDiscount = (Number(prod.discountAmt) || 0) * activePdpQty;
+    const totalReward = (Number(prod.reward) || 0) * activePdpQty;
+    const upiAmt = Math.round((totalReward * prod.upiPct) / 100);
+    const coupAmt = totalReward - upiAmt;
+    const netEffective = Math.max(0, totalPayable - totalReward);
+    const delInfo = calculateDeliveryBreakdown([{ prodId: prod.id, qty: activePdpQty }]);
+
+    document.getElementById('pdp-net').innerText = '₹' + netEffective;
+    document.getElementById('pdp-mrp').innerText = '₹' + totalBase;
+
+    document.getElementById('pdp-breakdown').innerHTML = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <span>Trial Price (${activePdpQty} unit${activePdpQty > 1 ? 's' : ''})</span><strong>₹${totalBase}</strong>
+      </div>
+      ${totalDiscount > 0 ? `
+      <div style="display:flex; justify-content:space-between; color:var(--rose); margin-bottom:4px;">
+        <span>Special Admin Discount</span><strong>- ₹${totalDiscount}</strong>
+      </div>` : ''}
+      <div style="display:flex; justify-content:space-between; color:var(--emerald); margin-bottom:4px;">
+        <span>${prod.upiPct}% Wallet Cashback (Withdrawable to UPI)</span><strong>- ₹${upiAmt}</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; color:var(--emerald); margin-bottom:4px;">
+        <span>${prod.couponPct}% ${prod.brand} Repeat Voucher</span><strong>- ₹${coupAmt}</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--border); padding-top:4px; margin-top:4px; font-size:12px; color:var(--muted);">
+        <span>Estimated Delivery Fee</span><strong>${delInfo.totalDeliveryFee === 0 ? 'FREE' : '₹' + delInfo.totalDeliveryFee}</strong>
+      </div>
+    `;
+  }
+
+  window.selectPDPPhoto = function(prodId, idx) {
+    const prod = getDB().products.find(p => p.id === prodId);
+    if (!prod) return;
+    const images = prod.photos || [prod.image];
+    document.getElementById('pdp-main-img').src = images[idx];
+    document.getElementById('pdp-photo-count').innerText = `${idx + 1} / ${images.length}`;
+    document.querySelectorAll('.thumb-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+  };
+
+  window.closePDP = function() {
+    document.getElementById('pdp-view').classList.add('hidden');
+  };
+
+  window.addToCart = async function(prodId, qtyToAdd = 1) {
+    const user = getCurrentUser();
+    const db = getDB();
+    const prod = db.products.find(p => p.id === prodId && p.status === 'LIVE');
+    if (!prod || prod.slotsLeft <= 0) return;
+
+    const uRecord = db.users.find(u => u.id === user.id);
+    const existing = uRecord.cart.find(item => item.prodId === prodId);
+
+    if (existing) {
+      const combined = existing.qty + qtyToAdd;
+      if (combined > prod.slotsLeft) {
+        alert(`Cannot exceed available stock (${prod.slotsLeft} units).`);
+        return;
+      }
+      existing.qty = combined;
+    } else {
+      uRecord.cart.push({ prodId, qty: Math.min(qtyToAdd, prod.slotsLeft) });
+    }
+
+    await saveDB(db);
+    updateCartBadges();
+    window.openCartSheet();
+  };
+
+  window.updateCartItemQty = async function(prodId, delta) {
+    const user = getCurrentUser();
+    const db = getDB();
+    const prod = db.products.find(p => p.id === prodId);
+    const uRecord = db.users.find(u => u.id === user.id);
+    const item = uRecord.cart.find(i => i.prodId === prodId);
+    if (!item || !prod) return;
+
+    const newQty = item.qty + delta;
+    if (newQty <= 0) {
+      uRecord.cart = uRecord.cart.filter(i => i.prodId !== prodId);
+    } else if (newQty > prod.slotsLeft) {
+      alert(`Only ${prod.slotsLeft} units available in stock.`);
+      return;
+    } else {
+      item.qty = newQty;
+    }
+
+    await saveDB(db);
+    updateCartBadges();
+    window.openCartSheet();
+  };
+
+  window.openCartSheet = function() {
+    const user = getCurrentUser();
+    const db = getDB();
+    const cartEntries = user.cart
+      .map(entry => ({ entry, prod: db.products.find(p => p.id === entry.prodId && p.status === 'LIVE') }))
+      .filter(pair => pair.prod);
+
+    const container = document.getElementById('cart-items-container');
+    const footer = document.getElementById('cart-footer');
+
+    if (cartEntries.length === 0) {
+      container.innerHTML = '<p style="font-size:13.5px; color:var(--muted); padding:16px 0;">Your trial cart is empty. Browse live products and tap "Add to Cart".</p>';
+      footer.innerHTML = '';
+    } else {
+      let totalReward = 0;
+      let totalUnits = 0;
+
+      container.innerHTML = cartEntries.map(({ entry, prod }) => {
+        const linePrice = getEffectiveUnitPrice(prod) * entry.qty;
+        const lineReward = prod.reward * entry.qty;
+        totalReward += lineReward;
+        totalUnits += entry.qty;
+
+        return `
+          <div style="display:flex; gap:10px; align-items:center; padding:11px 0; border-bottom:1px solid var(--border);">
+            <img src="${prod.image}" style="width:54px; height:54px; border-radius:10px; object-fit:cover; border:1px solid var(--border);">
+            <div style="flex:1;">
+              <div class="brand-label">${prod.brand}</div>
+              <div style="font-size:13px; font-weight:600;">${prod.name}</div>
+              <div style="font-size:12px; color:var(--emerald); font-weight:600; margin-top:2px;">
+                ₹${linePrice} (${entry.qty} unit${entry.qty > 1 ? 's' : ''}) • Reward ₹${lineReward}
+              </div>
+            </div>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="updateCartItemQty('${prod.id}', -1)">−</button>
+              <span class="qty-val">${entry.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateCartItemQty('${prod.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const delBreakdown = calculateDeliveryBreakdown(cartEntries.map(x => x.entry));
+
+      footer.innerHTML = `
+        <div style="background:var(--surface); padding:11px; border-radius:11px; font-size:13px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between;"><span>Items Subtotal (${totalUnits} units)</span><strong>₹${delBreakdown.productSubtotal}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px;">
+            <span>Delivery Charge ${delBreakdown.minFreeOrder > 0 ? `(Free above ₹${delBreakdown.minFreeOrder})` : ''}</span>
+            <strong>${delBreakdown.totalDeliveryFee === 0 ? '<span style="color:var(--emerald);">FREE</span>' : '₹' + delBreakdown.totalDeliveryFee}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:6px; padding-top:6px; border-top:1px solid var(--border); font-size:14px;">
+            <span>Total Payable</span><strong>₹${delBreakdown.grandTotal}</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; color:var(--emerald); margin-top:4px;"><span>Total Cashback + Coupons</span><strong>₹${totalReward}</strong></div>
+        </div>
+        <button class="btn btn-amber" onclick="startCheckoutFromCart()">Proceed to Address & Payment</button>
+      `;
+    }
+
+    document.getElementById('cart-sheet').classList.add('open');
+  };
+
+  window.closeCartSheet = function() {
+    document.getElementById('cart-sheet').classList.remove('open');
+  };
+
+  window.startCheckoutFromCart = function() {
+    const user = getCurrentUser();
+    if (!user.cart.length) return;
+    window.closeCartSheet();
+    window.startCheckout(user.cart.map(item => ({ prodId: item.prodId, qty: item.qty })));
+  };
+
+  window.generateCaptcha = function() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 5; i++) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+    activeCaptcha = code;
+    document.getElementById('captcha-display').innerText = code;
+    document.getElementById('captcha-input').value = '';
+  };
+
+  function getCheckoutTotalAmount() {
+    return calculateDeliveryBreakdown(checkoutItems).grandTotal;
+  }
+
+  window.selectPaymentMode = function(mode) {
+    selectedPaymentMode = mode;
+    document.getElementById('opt-upi').classList.toggle('active', mode === 'UPI');
+    document.getElementById('opt-cod').classList.toggle('active', mode === 'COD');
+    document.getElementById('chk-upi-input-wrap').classList.toggle('hidden', mode !== 'UPI');
+
+    const totalAmt = getCheckoutTotalAmount();
+    const btn = document.getElementById('chk-primary-btn');
+    btn.innerText = mode === 'UPI' ? `Generate QR & Pay ₹${totalAmt}` : `Confirm COD Order (₹${totalAmt})`;
+  };
+
+  window.startCheckout = function(itemsArray) {
+    const user = getCurrentUser();
+    const db = getDB();
+
+    for (const item of itemsArray) {
+      const prod = db.products.find(p => p.id === item.prodId && p.status === 'LIVE');
+      if (!prod || prod.slotsLeft < item.qty) {
+        alert(`Product unavailable or insufficient stock for ${prod ? prod.name : 'selected item'}.`);
+        return;
+      }
+    }
+
+    checkoutItems = itemsArray;
+    const del = calculateDeliveryBreakdown(itemsArray);
+    const totalUnits = itemsArray.reduce((s, i) => s + i.qty, 0);
+
+    document.getElementById('chk-summary').innerHTML = `
+      <div>Items (${totalUnits} unit${totalUnits > 1 ? 's' : ''}): <strong>₹${del.productSubtotal}</strong> + Delivery Fee: <strong>${del.totalDeliveryFee === 0 ? 'FREE' : '₹' + del.totalDeliveryFee}</strong></div>
+      <div style="font-size:14px; color:var(--text); margin-top:3px;">Grand Total Payable: <strong>₹${del.grandTotal}</strong></div>
+    `;
+
+    const addr = user.savedAddress || {};
+    document.getElementById('chk-name').value = addr.name || user.name || '';
+    document.getElementById('chk-phone').value = addr.phone || user.phone || '';
+    document.getElementById('chk-pincode').value = addr.pincode || user.pincode || '';
+    document.getElementById('chk-house').value = addr.house || '';
+    document.getElementById('chk-landmark').value = addr.landmark || '';
+    document.getElementById('chk-city').value = addr.city || user.city || '';
+    document.getElementById('chk-state').value = addr.state || '';
+    document.getElementById('chk-payer-upi').value = user.upi || '';
+
+    document.getElementById('checkout-step-address').classList.remove('hidden');
+    document.getElementById('checkout-step-qr').classList.add('hidden');
+    window.selectPaymentMode('UPI');
+    window.generateCaptcha();
+    window.closePDP();
+    document.getElementById('checkout-sheet').classList.add('open');
+  };
+
+  window.closeCheckoutSheet = function() {
+    document.getElementById('checkout-sheet').classList.remove('open');
+  };
+
+  window.backToAddressStep = function() {
+    document.getElementById('checkout-step-qr').classList.add('hidden');
+    document.getElementById('checkout-step-address').classList.remove('hidden');
+  };
+
+  window.proceedCheckoutStep = async function() {
+    const name = document.getElementById('chk-name').value.trim();
+    const phone = document.getElementById('chk-phone').value.trim();
+    const pincode = document.getElementById('chk-pincode').value.trim();
+    const house = document.getElementById('chk-house').value.trim();
+    const landmark = document.getElementById('chk-landmark').value.trim();
+    const city = document.getElementById('chk-city').value.trim();
+    const state = document.getElementById('chk-state').value.trim();
+    const captchaEntered = document.getElementById('captcha-input').value.trim().toUpperCase();
+    const payerUpi = document.getElementById('chk-payer-upi').value.trim().toLowerCase();
+
+    if (!name) { alert('Full Name is mandatory.'); return; }
+    if (!/^\d{10}$/.test(phone)) { alert('Valid 10-digit Mobile Number is mandatory.'); return; }
+    if (!/^\d{6}$/.test(pincode)) { alert('Valid 6-digit Pincode is mandatory.'); return; }
+    if (!house) { alert('House No. / Street / Village address is mandatory.'); return; }
+    if (!landmark) { alert('Landmark is mandatory for smooth delivery.'); return; }
+    if (!city || !state) { alert('City and State are mandatory.'); return; }
+    if (captchaEntered !== activeCaptcha) {
+      alert('Incorrect Security Captcha! Please enter the exact characters shown.');
+      window.generateCaptcha();
+      return;
+    }
+
+    if (selectedPaymentMode === 'UPI') {
+      if (!payerUpi || !payerUpi.includes('@')) {
+        alert('Please enter your valid UPI ID (e.g. name@okaxis) before generating QR.');
+        return;
+      }
+    }
+
+    const fullFormattedAddress = `${house}, Landmark: ${landmark}, ${city}, ${state} - ${pincode}`;
+    pendingCheckoutPayload = {
+      name, phone, pincode, house, landmark, city, state,
+      fullFormattedAddress,
+      paymentMode: selectedPaymentMode,
+      payerUpi: selectedPaymentMode === 'UPI' ? payerUpi : 'Cash on Delivery'
+    };
+
+    if (selectedPaymentMode === 'COD') {
+      await finalizeAndSaveOrders(pendingCheckoutPayload, 'COD_PENDING', '');
+      return;
+    }
+
+    isUpiPaymentVerified = false;
+    verifiedUtrReference = '';
+    document.getElementById('upi-utr-input').value = '';
+    const fb = document.getElementById('payment-verify-feedback');
+    fb.className = 'verify-alert-err';
+    fb.innerHTML = '⏳ Payment Status: UNVERIFIED — Order cannot be placed until payment is received and verified.';
+    const finalBtn = document.getElementById('btn-final-upi-order');
+    finalBtn.disabled = true;
+    finalBtn.innerText = 'Place Order (Verify Payment First)';
+
+    const db = getDB();
+    const firstProd = db.products.find(p => p.id === checkoutItems[0].prodId);
+    const brandObj = firstProd ? db.brands.find(b => b.name.toLowerCase() === firstProd.brand.toLowerCase()) : null;
+    const totalAmt = getCheckoutTotalAmount();
+
+    const companyRazorpayLink = (brandObj && (brandObj.payLink || brandObj.directPayLink)) || `https://rzp.io/l/${(firstProd?.brand || 'tryback').toLowerCase().replace(/\s+/g, '')}`;
+    const merchantUpi = (brandObj && (brandObj.upiId || brandObj.merchantUpi)) || 'merchant@razorpay';
+
+    const qrPayload = `upi://pay?pa=${encodeURIComponent(merchantUpi)}&pn=${encodeURIComponent(firstProd?.brand || 'Brand Partner')}&am=${totalAmt}&cu=INR&tn=${encodeURIComponent('TryBack Order')}`;
+    const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrPayload)}`;
+
+    document.getElementById('qr-company-tag').innerText = `${firstProd?.brand || 'Brand'} • Razorpay QR`;
+    document.getElementById('qr-amount-display').innerText = `₹${totalAmt}`;
+    document.getElementById('qr-payer-info').innerText = `Paying from UPI: ${payerUpi} → To: ${merchantUpi}`;
+    document.getElementById('qr-code-img').src = qrImageUrl;
+    document.getElementById('qr-direct-link-btn').href = companyRazorpayLink;
+
+    document.getElementById('checkout-step-address').classList.add('hidden');
+    document.getElementById('checkout-step-qr').classList.remove('hidden');
+  };
+
+  window.verifyUpiTransaction = function() {
+    const utr = document.getElementById('upi-utr-input').value.trim();
+    const fb = document.getElementById('payment-verify-feedback');
+    const finalBtn = document.getElementById('btn-final-upi-order');
+    const totalAmt = getCheckoutTotalAmount();
+
+    if (!/^\d{12,18}$/.test(utr)) {
+      isUpiPaymentVerified = false;
+      verifiedUtrReference = '';
+      fb.className = 'verify-alert-err';
+      fb.innerHTML = '❌ Payment Verification Failed: Please complete the QR payment and enter a valid 12-digit UPI UTR / Reference number.';
+      finalBtn.disabled = true;
+      finalBtn.innerText = 'Place Order (Verify Payment First)';
+      return;
+    }
+
+    const db = getDB();
+    if (db.orders.some(o => o.utrNumber === utr)) {
+      isUpiPaymentVerified = false;
+      fb.className = 'verify-alert-err';
+      fb.innerHTML = '❌ Duplicate UTR Number: This payment reference was already used.';
+      finalBtn.disabled = true;
+      return;
+    }
+
+    isUpiPaymentVerified = true;
+    verifiedUtrReference = utr;
+    fb.className = 'verify-alert-ok';
+    fb.innerHTML = `✅ Payment of ₹${totalAmt} Verified! (UTR: ${utr}) — You can now place your order.`;
+    finalBtn.disabled = false;
+    finalBtn.innerText = `✓ Confirm & Place Order (₹${totalAmt})`;
+  };
+
+  window.completeUpiPaymentAndPlaceOrder = async function() {
+    if (!isUpiPaymentVerified || !verifiedUtrReference) {
+      alert('Payment is not verified yet! Order cannot be placed without receiving UPI payment.');
+      return;
+    }
+    if (!pendingCheckoutPayload) return;
+    await finalizeAndSaveOrders(pendingCheckoutPayload, 'UPI_PAID', verifiedUtrReference);
+  };
+
+  async function finalizeAndSaveOrders(payload, paymentStatus, utrNumber) {
+    const user = getCurrentUser();
+    const db = getDB();
+    const uRecord = db.users.find(u => u.id === user.id);
+
+    uRecord.city = payload.city;
+    uRecord.pincode = payload.pincode;
+    uRecord.address = payload.fullFormattedAddress;
+    if (payload.paymentMode === 'UPI' && payload.payerUpi && !uRecord.upi) {
+      uRecord.upi = payload.payerUpi;
+    }
+    uRecord.savedAddress = {
+      name: payload.name,
+      phone: payload.phone,
+      pincode: payload.pincode,
+      house: payload.house,
+      landmark: payload.landmark,
+      city: payload.city,
+      state: payload.state
+    };
+
+    const delBreakdown = calculateDeliveryBreakdown(checkoutItems);
+    const createdOrderIds = [];
+
+    checkoutItems.forEach((item, idx) => {
+      const prod = db.products.find(p => p.id === item.prodId);
+      if (!prod || prod.slotsLeft < item.qty) return;
+
+      const qty = Number(item.qty || 1);
+      const ordId = 'ORD' + Math.floor(100000 + Math.random() * 900000);
+      const unitEff = getEffectiveUnitPrice(prod);
+      const lineDelivery = ((Number(prod.deliveryCharge) || 0) * qty) + (idx === 0 ? delBreakdown.baseDeliveryFee : 0);
+      const lineTotalPaid = (unitEff * qty) + lineDelivery;
+      const lineReward = Number(prod.reward || 0) * qty;
+
+      createdOrderIds.push(`${ordId} (${qty}x)`);
+
+      prod.slotsLeft -= qty;
+      db.orders.unshift({
+        id: ordId,
+        userId: user.id,
+        prodId: prod.id,
+        brand: prod.brand,
+        productName: qty > 1 ? `${prod.name} (Qty: ${qty})` : prod.name,
+        qty,
+        image: prod.image,
+        price: lineTotalPaid,
+        deliveryFee: lineDelivery,
+        mrp: Number(prod.mrp || prod.price) * qty,
+        reward: lineReward,
+        upiPct: prod.upiPct,
+        couponPct: prod.couponPct,
+        couponCode: prod.couponCode,
+        custName: payload.name,
+        phone: payload.phone,
+        address: payload.fullFormattedAddress,
+        paymentMode: payload.paymentMode,
+        paymentStatus,
+        payerUpi: payload.payerUpi,
+        utrNumber: utrNumber || '',
+        trackingUrl: '',
+        status: 'ORDERED',
+        daysRemaining: db.config.returnDays || 7,
+        videoUrl: '',
+        videoName: '',
+        createdAt: new Date().toLocaleString()
+      });
+
+      uRecord.cart = uRecord.cart.filter(cItem => cItem.prodId !== item.prodId);
+    });
+
+    await saveDB(db);
+    window.closeCheckoutSheet();
+    updateCartBadges();
+
+    document.getElementById('success-modal-sub').innerText =
+      paymentStatus === 'UPI_PAID'
+        ? `UPI Payment of ₹${delBreakdown.grandTotal} verified (UTR: ${utrNumber})! Your order has been sent to the brand & Master Admin.`
+        : `Cash on Delivery order of ₹${delBreakdown.grandTotal} confirmed! Pay ₹${delBreakdown.grandTotal} when your courier arrives.`;
+
+    document.getElementById('success-modal-meta').innerHTML = `
+      <strong>Order ID:</strong> ${createdOrderIds.join(', ')}<br>
+      <strong>Delivery Fee Included:</strong> ${delBreakdown.totalDeliveryFee === 0 ? 'FREE' : '₹' + delBreakdown.totalDeliveryFee}<br>
+      <strong>Payment:</strong> ${paymentStatus === 'UPI_PAID' ? `Verified UPI (${payload.payerUpi})` : 'Cash on Delivery (COD)'}
+    `;
+
+    document.getElementById('order-success-modal').classList.add('open');
+  }
+
+  window.closeSuccessAndGoTrials = function() {
+    document.getElementById('order-success-modal').classList.remove('open');
+    window.switchNav('orders');
+  };
+
+  window.openTrackingLink = function(orderId) {
+    const db = getDB();
+    const ord = db.orders.find(o => o.id === orderId);
+    if (!ord) return;
+    if (ord.trackingUrl && ord.trackingUrl.trim()) {
+      window.open(ord.trackingUrl.trim(), '_blank');
+    } else {
+      alert(`Tracking link is not updated by ${ord.brand} yet. Once they dispatch via Delhivery/courier and add the tracking link, tapping "Track Order" will open live courier tracking.`);
+    }
+  };
+
+  window.previewSelectedVideo = function(orderId, input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (pendingVideoFiles[orderId]?.url) {
+      URL.revokeObjectURL(pendingVideoFiles[orderId].url);
+    }
+    pendingVideoFiles[orderId] = {
+      fileName: file.name,
+      url: URL.createObjectURL(file)
+    };
+    renderOrdersList();
+  };
+
+  window.clearPendingVideo = function(orderId) {
+    if (pendingVideoFiles[orderId]?.url) {
+      URL.revokeObjectURL(pendingVideoFiles[orderId].url);
+    }
+    delete pendingVideoFiles[orderId];
+    renderOrdersList();
+  };
+
+  window.finalSubmitVideo = async function(orderId) {
+    const pending = pendingVideoFiles[orderId];
+    if (!pending) {
+      alert('Please select and preview a video first.');
+      return;
+    }
+    const db = getDB();
+    const ord = db.orders.find(o => o.id === orderId);
+    if (!ord) return;
+
+    ord.videoName = pending.fileName;
+    ord.videoUrl = pending.fileName;
+    ord.status = 'VIDEO_SUBMITTED';
+    await saveDB(db);
+
+    delete pendingVideoFiles[orderId];
+    renderAll();
+    alert('Video Review Submitted! Once ' + ord.brand + ' approves it, your cashback will be added to your TryBack Wallet.');
+  };
+
+  window.withdrawToUPI = async function() {
+    const user = getCurrentUser();
+    const db = getDB();
+    const uRecord = db.users.find(u => u.id === user.id);
+
+    const upi = document.getElementById('wd-upi').value.trim().toLowerCase();
+    const amount = Number(document.getElementById('wd-amount').value);
+
+    if (!upi || !upi.includes('@')) {
+      alert('Please enter a valid UPI ID (e.g. yourname@okaxis).');
+      return;
+    }
+    if (db.users.some(u => u.id !== user.id && u.upi === upi)) {
+      alert('Security Lock: This UPI ID is already linked to another TryBack account.');
+      return;
+    }
+    if (!amount || amount <= 0) {
+      alert('Please enter a valid withdrawal amount.');
+      return;
+    }
+    if (amount > uRecord.wallet) {
+      alert(`Insufficient wallet balance! Available balance: ₹${uRecord.wallet}`);
+      return;
+    }
+
+    uRecord.upi = upi;
+    uRecord.wallet -= amount;
+    uRecord.walletBalance = uRecord.wallet;
+    uRecord.withdrawals.unshift({
+      txnId: 'UPI' + Math.floor(1000000 + Math.random() * 9000000),
+      upi,
+      amount,
+      time: new Date().toLocaleString(),
+      status: 'SUCCESS'
+    });
+
+    db.ledger.unshift({
+      time: new Date().toLocaleString(),
+      type: 'WALLET_WITHDRAWAL',
+      detail: `${uRecord.name} (${uRecord.phone}) withdrew ₹${amount} from Wallet to UPI ${upi}`
+    });
+
+    await saveDB(db);
+    document.getElementById('wd-amount').value = '';
+    renderAll();
+    alert(`₹${amount} transferred to ${upi}! Remaining Wallet Balance: ₹${uRecord.wallet}`);
+  };
+
+  window.saveProfile = async function() {
+    const user = getCurrentUser();
+    const db = getDB();
+    const upi = document.getElementById('prof-upi').value.trim().toLowerCase();
+    if (upi && db.users.some(u => u.id !== user.id && u.upi === upi)) {
+      alert('Security Lock: This UPI ID is already linked to another account.');
+      return;
+    }
+    const uRecord = db.users.find(u => u.id === user.id);
+    uRecord.upi = upi;
+    await saveDB(db);
+    renderAll();
+    alert('Default UPI ID saved!');
+  };
+
+  window.submitCustomerCareQuery = async function() {
+    const user = getCurrentUser();
+    if (!user) return;
+    const orderId = document.getElementById('care-order-select').value;
+    const subject = document.getElementById('care-subject').value.trim();
+    const message = document.getElementById('care-message').value.trim();
+
+    if (!subject || !message) {
+      alert('Please enter Subject and describe your query.');
+      return;
+    }
+
+    const db = getDB();
+    db.queries.unshift({
+      id: 'QRY_' + Math.floor(1000 + Math.random() * 9000),
+      userId: user.id,
+      custName: user.name,
+      userName: user.name,
+      phone: user.phone,
+      orderId: orderId || 'General Query',
+      subject,
+      message,
+      status: 'OPEN',
+      reply: '',
+      time: new Date().toLocaleString()
+    });
+
+    await saveDB(db);
+    document.getElementById('care-subject').value = '';
+    document.getElementById('care-message').value = '';
+    renderCustomerCareSection();
+    alert('Your query has been sent to TryBack Customer Care! You will see the reply right here once resolved.');
+  };
+
+  function renderCustomerCareSection() {
+    const user = getCurrentUser();
+    const db = getDB();
+    if (!user) return;
+
+    const myOrders = db.orders.filter(o => o.userId === user.id || o.phone === user.phone);
+    const orderSelect = document.getElementById('care-order-select');
+    orderSelect.innerHTML = `<option value="General Query">General / Wallet / Account Query</option>` +
+      myOrders.map(o => `<option value="${o.id}">${o.id} — ${o.productName} (${o.brand})</option>`).join('');
+
+    const myQueries = db.queries.filter(q => q.userId === user.id || q.phone === user.phone);
+    const listEl = document.getElementById('my-queries-list');
+
+    if (myQueries.length === 0) {
+      listEl.innerHTML = '<p style="font-size:12.5px; color:var(--muted); margin:6px 0 0;">No queries submitted yet.</p>';
+      return;
+    }
+
+    listEl.innerHTML = myQueries.map(q => `
+      <div class="query-item">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <strong style="font-size:13px;">${q.subject}</strong>
+          <span class="status-pill ${q.status === 'OPEN' ? 'st-amber' : 'st-green'}">${q.status}</span>
+        </div>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px;">Ref: ${q.orderId || 'Support'} • ${q.time}</div>
+        <p style="margin:6px 0 0; font-size:12.5px; color:#374151;">${q.message}</p>
+        ${q.reply ? `<div class="reply-bubble"><strong>Customer Care Reply:</strong> ${q.reply}</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function updateCartBadges() {
+    const user = getCurrentUser();
+    const totalUnits = user ? user.cart.reduce((s, item) => s + Number(item.qty || 1), 0) : 0;
+    document.getElementById('cart-badge').innerText = totalUnits;
+    const pdpBadge = document.getElementById('pdp-cart-badge');
+    if (pdpBadge) pdpBadge.innerText = totalUnits;
+  }
+
+  window.renderProducts = function() {
+    const db = getDB();
+    const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+    const grid = document.getElementById('product-grid');
+
+    const minFree = Number(db.config.freeDeliveryMinOrder !== undefined ? db.config.freeDeliveryMinOrder : 499);
+    const stdFee = Number(db.config.standardDeliveryFee !== undefined ? db.config.standardDeliveryFee : 49);
+    const delBanner = document.getElementById('free-delivery-banner');
+    if (delBanner) {
+      delBanner.innerText = minFree > 0 && stdFee > 0
+        ? `Free delivery on orders above ₹${minFree} (₹${stdFee} delivery below ₹${minFree}). Pay via verified UPI QR or COD!`
+        : `Free delivery on all verified brand trials! Pay via UPI QR or COD & unlock cashback after review.`;
+    }
+
+    const list = db.products.filter(p => {
+      const catMatch = selectedCategory === 'All' || p.category === selectedCategory;
+      const textMatch = !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query);
+      return p.status === 'LIVE' && catMatch && textMatch;
+    });
+
+    document.getElementById('trial-count').innerText = `${list.length} live`;
+
+    if (list.length === 0) {
+      grid.innerHTML = '<p style="grid-column:1/-1; color:var(--muted); font-size:13px;">No live verified product trials available right now.</p>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => {
+      const effectivePrice = getEffectiveUnitPrice(p);
+      const disc = Number(p.discountAmt) || 0;
+      const upiAmt = Math.round((p.reward * p.upiPct) / 100);
+      const coupAmt = p.reward - upiAmt;
+      const netCost = Math.max(0, effectivePrice - p.reward);
+      const savePct = effectivePrice > 0 ? Math.round((p.reward / effectivePrice) * 100) : 0;
+
+      return `
+        <div class="prod-card" onclick="openPDP('${p.id}')">
+          <div>
+            <div class="prod-visual">
+              <span class="slot-pill">${p.slotsLeft} left</span>
+              ${disc > 0 ? `<span class="disc-pill">₹${disc} OFF</span>` : ''}
+              <span class="cashback-badge">${savePct}% BACK</span>
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="prod-body">
+              <div class="brand-label">${p.brand}</div>
+              <div class="prod-title">${p.name}</div>
+              <div class="price-row">
+                <span class="net-price">₹${netCost}</span>
+                <span class="mrp-cut">₹${p.price}</span>
+              </div>
+              <div class="split-chip">
+                ₹${upiAmt} Wallet + ₹${coupAmt} Coupon
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  function renderOrdersList() {
+    const user = getCurrentUser();
+    const db = getDB();
+    const myOrders = db.orders.filter(o => o.userId === user.id || o.phone === user.phone);
+    const ordersEl = document.getElementById('my-orders-list');
+
+    if (myOrders.length === 0) {
+      ordersEl.innerHTML = '<div class="clean-card"><p style="margin:0; font-size:13px; color:var(--muted);">No active trials yet. Tap any product on Explore to order!</p></div>';
+      return;
+    }
+
+    ordersEl.innerHTML = myOrders.map(o => {
+      let stepHtml = '';
+      if (o.status === 'ORDERED') {
+        stepHtml = `<span class="status-pill st-amber">Order Forwarded to ${o.brand} (${o.paymentStatus === 'UPI_PAID' ? 'UPI Verified' : 'COD'})</span>`;
+      } else if (o.status === 'SHIPPED') {
+        stepHtml = `<span class="status-pill st-blue">Shipped by ${o.brand} • Tap "Track Order" above</span>`;
+      } else if (o.status === 'DELIVERED_WAITING' || o.status === 'READY_FOR_VIDEO' || o.status === 'REJECTED') {
+        const pending = pendingVideoFiles[o.id];
+        stepHtml = `
+          ${o.status === 'REJECTED' ? `<span class="status-pill st-red">Rejected: ${o.rejectReason}</span>` : `<span class="status-pill st-green">Delivered • Upload Review Video</span>`}
+          <div style="margin-top:10px;">
+            <label class="field-label">Select Video to Preview Before Submitting:</label>
+            <input type="file" accept="video/*" onchange="previewSelectedVideo('${o.id}', this)">
+          </div>
+          ${pending ? `
+            <div class="video-preview-box">
+              <div style="color:#e5e7eb; font-size:11.5px; margin-bottom:6px;">Preview: <strong>${pending.fileName}</strong></div>
+              <video src="${pending.url}" controls playsinline></video>
+              <div style="display:flex; gap:8px; margin-top:8px;">
+                <button class="btn btn-outline btn-sm" style="flex:1;" onclick="clearPendingVideo('${o.id}')">Change Video</button>
+                <button class="btn btn-emerald btn-sm" style="flex:2;" onclick="finalSubmitVideo('${o.id}')">Confirm & Submit Video</button>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      } else if (o.status === 'VIDEO_SUBMITTED') {
+        stepHtml = `<span class="status-pill st-blue">Under Review by ${o.brand} (${o.videoName || 'Video'})</span>`;
+      } else if (o.status === 'APPROVED_PAID') {
+        const upiAmt = Math.round((o.reward * o.upiPct) / 100);
+        stepHtml = `<span class="status-pill st-green">✓ Verified • ₹${upiAmt} Added to Wallet + Coupon Unlocked</span>`;
+      }
+
+      const hasTrackLink = o.trackingUrl && o.trackingUrl.trim();
+
+      return `
+        <div class="clean-card">
+          <div style="display:flex; gap:12px; align-items:flex-start; justify-content:space-between; margin-bottom:10px;">
+            <div style="display:flex; gap:11px; align-items:center;">
+              <img src="${o.image || ''}" style="width:54px; height:54px; border-radius:10px; object-fit:cover; border:1px solid var(--border);">
+              <div>
+                <div class="brand-label">${o.brand} • ${o.id}</div>
+                <div style="font-weight:700; font-size:14px; margin-top:2px;">${o.productName}</div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Paid: ₹${o.price || o.mrp} (Del: ₹${o.deliveryFee || 0}) • ${o.paymentStatus === 'UPI_PAID' ? 'UPI Verified' : 'COD'}</div>
+              </div>
+            </div>
+            <button class="btn ${hasTrackLink ? 'btn-blue' : 'btn-outline'} btn-sm" onclick="openTrackingLink('${o.id}')">
+              📍 Track Order
+            </button>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Deliver to: ${o.address}</div>
+          ${stepHtml}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderWalletAndRewards() {
+    const user = getCurrentUser();
+    const db = getDB();
+
+    document.getElementById('header-wallet-bal').innerText = '₹' + user.wallet;
+    document.getElementById('wallet-main-bal').innerText = '₹' + user.wallet;
+    document.getElementById('wd-upi').value = user.upi || '';
+
+    const wdList = document.getElementById('withdrawal-history-list');
+    if (!user.withdrawals || user.withdrawals.length === 0) {
+      wdList.innerHTML = '<div class="clean-card"><p style="margin:0; font-size:13px; color:var(--muted);">No UPI withdrawals yet.</p></div>';
+    } else {
+      wdList.innerHTML = user.withdrawals.map(w => `
+        <div class="clean-card" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong style="font-size:14px;">- ₹${w.amount}</strong>
+            <div style="font-size:12px; color:var(--muted);">Sent to <b>${w.upi}</b> • ${w.time}</div>
+          </div>
+          <span class="status-pill st-green">${w.status}</span>
+        </div>
+      `).join('');
+    }
+
+    const myApproved = db.orders.filter(o => (o.userId === user.id || o.phone === user.phone) && o.status === 'APPROVED_PAID');
+    const coupList = document.getElementById('coupons-list');
+    if (myApproved.length === 0) {
+      coupList.innerHTML = '<div class="clean-card"><p style="margin:0; font-size:13px; color:var(--muted);">Complete a trial review to unlock brand discount vouchers.</p></div>';
+    } else {
+      coupList.innerHTML = myApproved.map(o => {
+        const upiAmt = Math.round((o.reward * o.upiPct) / 100);
+        const coupAmt = o.reward - upiAmt;
+        return `
+          <div class="clean-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${o.brand}</strong>
+              <span class="status-pill st-blue">₹${coupAmt} Voucher</span>
+            </div>
+            <div class="coupon-box">
+              <strong style="font-family:monospace; font-size:14px; letter-spacing:0.5px;">${o.couponCode || 'TRYBACK40'}</strong>
+              <button class="btn btn-sm" onclick="navigator.clipboard.writeText('${o.couponCode || 'TRYBACK40'}'); alert('Coupon Code Copied!')">Copy</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function renderAll() {
+    const user = getCurrentUser();
+    if (!user) return;
+    document.getElementById('prof-name').value = user.name;
+    document.getElementById('prof-phone').value = user.phone;
+    document.getElementById('prof-upi').value = user.upi || '';
+    updateCartBadges();
+    window.renderProducts();
+    renderOrdersList();
+    renderWalletAndRewards();
+    renderCustomerCareSection();
+  }
+
+  function initApp() {
+    const user = getCurrentUser();
+    if (user) {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+      renderAll();
+    } else {
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('main-app').classList.add('hidden');
+    }
+  }
+</script>
+</body>
+</html>

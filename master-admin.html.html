@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TryBack — Master Admin Control Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0f172a;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .brand-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+
+  .login-gate {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at top right, #fff1f2 0%, #f8fafc 45%);
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+  }
+
+  .logo-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--text);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+
+  .role-chip {
+    background: var(--rose-soft);
+    color: var(--rose);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 13px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .nav-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-pill.active { background: var(--text); color: #ffffff; border-color: var(--text); }
+
+  .count-dot {
+    background: var(--rose);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .container { max-width: 1260px; margin: 22px auto; padding: 0 20px 64px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi-val { font-size: 25px; font-weight: 800; margin: 5px 0 3px; font-family: 'Plus Jakarta Sans', sans-serif; }
+  .kpi-sub { font-size: 12px; color: var(--muted); }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .panel-header h2 { margin: 0; font-size: 18px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 13.5px;
+    background: #ffffff;
+    color: var(--text);
+    outline: none;
+  }
+
+  .inline-upi-edit { display: flex; gap: 6px; align-items: center; }
+  .inline-upi-edit input { padding: 6px 9px; font-size: 12px; border-radius: 8px; min-width: 155px; }
+
+  .btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-outline { background: #ffffff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-emerald { background: var(--emerald); color: #ffffff; }
+  .btn-amber { background: var(--amber); color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-rose { background: var(--rose); color: #ffffff; }
+  .btn-sm { padding: 6px 10px; font-size: 11.5px; white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    text-align: left;
+    padding: 11px 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 13px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-green { background: var(--emerald-soft); color: var(--emerald); }
+  .b-amber { background: var(--amber-soft); color: var(--amber); }
+  .b-blue { background: var(--blue-soft); color: var(--blue); }
+  .b-red { background: var(--rose-soft); color: var(--rose); }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+    z-index: 120;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .info-tile { background: var(--surface-2); border-radius: 12px; padding: 11px 13px; }
+  .info-tile small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .info-tile strong { font-size: 14px; color: var(--text); }
+
+  .control-box {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="admin-login" class="login-gate">
+  <div class="login-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div class="logo-wrap brand-font">
+        <div class="logo-badge">T</div>
+        TryBack
+      </div>
+      <span class="role-chip">MASTER ADMIN • CLOUD</span>
+    </div>
+    <p style="font-size:13.5px; color:var(--muted); margin:0 0 22px; line-height:1.45;">
+      Verify new companies & products, set delivery charges, apply product discounts, and manage live orders.
+    </p>
+    <div style="margin-bottom:16px;">
+      <label>Admin Security PIN</label>
+      <input type="password" id="admin-pin-input" placeholder="Default PIN: admin123" onkeydown="if(event.key==='Enter') unlockAdmin()">
+    </div>
+    <button class="btn" style="width:100%; justify-content:center; padding:13px;" onclick="unlockAdmin()">Unlock Master Dashboard</button>
+    <p style="font-size:11.5px; color:var(--muted); margin:12px 0 0; text-align:center;">
+      Default PIN: <strong>admin123</strong>
+    </p>
+  </div>
+</div>
+
+<div id="admin-dashboard" class="hidden">
+  <header class="topbar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="logo-wrap brand-font">
+        <div class="logo-badge">T</div>
+        TryBack
+      </div>
+      <span class="role-chip">MASTER CONTROL</span>
+    </div>
+
+    <div class="nav-pills">
+      <button class="nav-pill active" id="tab-btn-companies" onclick="switchTab('companies')">
+        Companies <span class="count-dot" id="pending-comp-badge">0</span>
+      </button>
+      <button class="nav-pill" id="tab-btn-products" onclick="switchTab('products')">
+        All Products & Approval <span class="count-dot" id="pending-prod-badge">0</span>
+      </button>
+      <button class="nav-pill" id="tab-btn-customers" onclick="switchTab('customers')">Customers & UPI</button>
+      <button class="nav-pill" id="tab-btn-queries" onclick="switchTab('queries')">
+        Queries <span class="count-dot" id="open-query-badge">0</span>
+      </button>
+      <button class="nav-pill" id="tab-btn-notifications" onclick="switchTab('notifications')">Notifications</button>
+      <button class="nav-pill" id="tab-btn-orders" onclick="switchTab('orders')">Orders & Ledger</button>
+      <button class="nav-pill" id="tab-btn-settings" onclick="switchTab('settings')">Delivery & Rules</button>
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <span class="badge b-green" style="align-self:center;">● Cloud Live</span>
+      <button class="btn btn-outline btn-sm" style="color:var(--rose);" onclick="lockAdmin()">Lock</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid" id="kpi-container"></div>
+
+    <!-- TAB 1: COMPANIES & APPROVAL -->
+    <div id="view-companies">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Partner Companies & Account Verification</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">
+              Newly registered companies stay <strong>PENDING_APPROVAL</strong> until verified here.
+            </p>
+          </div>
+          <input type="text" id="search-company" placeholder="Search company name, Gmail, UPI..." style="max-width:260px;" oninput="renderCompanies()">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company Name</th>
+                <th>Contact, Gmail & Merchant UPI</th>
+                <th>Account Status</th>
+                <th>Products / Orders</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="companies-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: ALL PRODUCTS (VERIFY, PAUSE, DELETE, DISCOUNT, DELIVERY CHARGE) -->
+    <div id="view-products" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Master Product Control (Approve, Pause, Discount, Delivery & Delete)</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">
+              Products uploaded by companies only go live on Customer App after you click <strong>Approve & Make Live</strong>.
+            </p>
+          </div>
+          <input type="text" id="search-product" placeholder="Search product or brand..." style="max-width:260px;" oninput="renderAllProducts()">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product & Brand</th>
+                <th>Price / Discount / Cashback</th>
+                <th>Product Delivery Fee</th>
+                <th>Status</th>
+                <th>Master Controls</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CUSTOMERS -->
+    <div id="view-customers" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>All Customers & Payout UPI Management</h2>
+          </div>
+          <input type="text" id="search-customer" placeholder="Search name, mobile, UPI, city..." style="max-width:270px;" oninput="renderCustomers()">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Mobile Number</th>
+                <th>City / Address</th>
+                <th>Payout UPI ID (Editable)</th>
+                <th>Wallet Balance</th>
+                <th>Trials</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: QUERIES -->
+    <div id="view-queries" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div><h2>Customer Support Queries & Dispute Desk</h2></div>
+        </div>
+        <div id="queries-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: NOTIFICATIONS -->
+    <div id="view-notifications" class="hidden">
+      <div class="panel">
+        <div class="panel-header"><div><h2>Send Notification to Customers or Companies</h2></div></div>
+        <div class="form-grid">
+          <div>
+            <label>Target Audience</label>
+            <select id="notif-audience" onchange="toggleNotifTargetSelect()">
+              <option value="ALL_CUSTOMERS">All Customers (In-App Broadcast)</option>
+              <option value="SINGLE_CUSTOMER">Specific Customer (Select Below)</option>
+              <option value="COMPANY_GMAIL">Specific Company (Gmail + Portal Alert)</option>
+            </select>
+          </div>
+          <div id="notif-recipient-wrap" class="hidden">
+            <label id="notif-recipient-label">Select Recipient</label>
+            <select id="notif-recipient"></select>
+          </div>
+          <div>
+            <label>Notification Title / Email Subject</label>
+            <input type="text" id="notif-title" placeholder="e.g. Action Required: Pending Order Dispatch">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label>Message Body</label>
+          <textarea id="notif-message" rows="3" placeholder="Write exact message..."></textarea>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-blue" onclick="dispatchNotification(false)">Send Notification</button>
+          <button class="btn btn-outline" id="btn-open-gmail" style="display:none;" onclick="dispatchNotification(true)">Send & Open Gmail Compose ↗</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Sent Notification History</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Target</th><th>Title / Subject</th><th>Message Sent</th></tr></thead>
+            <tbody id="notif-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: ORDERS & LEDGER (WITH DELETE OPTION) -->
+    <div id="view-orders" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Master Order Monitor (All Devices Live)</h2>
+            <p style="margin:3px 0 0; font-size:13px; color:var(--muted);">Delete old/test orders individually or clear all test orders at once.</p>
+          </div>
+          <button class="btn btn-rose btn-sm" onclick="clearAllOrders()">🗑 Delete All Orders (Clear Test Data)</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer & Payment</th>
+                <th>Brand / Product</th>
+                <th>Amount & Delivery</th>
+                <th>Status</th>
+                <th>Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Escrow, Commission & Payout Ledger</h2>
+          <button class="btn btn-outline btn-sm" onclick="clearLedger()">Clear Ledger</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Timestamp</th><th>Type</th><th>Details</th></tr></thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: DELIVERY FEES, RAZORPAY & BUSINESS RULES -->
+    <div id="view-settings" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div><h2>Delivery Charge Rules, Razorpay & Business Settings</h2></div>
+          <span class="badge b-green" id="gw-status-badge">Active</span>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label>Free Delivery Minimum Order Amount (₹)</label>
+            <input type="number" id="set-free-del-min" min="0" value="499">
+            <small style="color:var(--muted); font-size:11px;">Orders below this amount will be charged standard delivery fee (0 = always free)</small>
+          </div>
+          <div>
+            <label>Standard Delivery Charge (₹)</label>
+            <input type="number" id="set-del-fee" min="0" value="49">
+            <small style="color:var(--muted); font-size:11px;">Applied when cart total is below minimum free delivery threshold</small>
+          </div>
+          <div>
+            <label>Active Payment & Payout Gateway</label>
+            <select id="set-gateway">
+              <option value="Razorpay + RazorpayX">Razorpay (Escrow) + RazorpayX (Auto UPI)</option>
+              <option value="Cashfree">Cashfree Payment & Payouts</option>
+              <option value="Sandbox">Sandbox Testing Mode</option>
+            </select>
+          </div>
+          <div>
+            <label>Razorpay Key ID</label>
+            <input type="text" id="set-rzp-key" placeholder="rzp_test_xxxxxxxxxxxx">
+          </div>
+          <div>
+            <label>Platform Fee %</label>
+            <input type="number" id="set-fee" min="1" max="50" value="10">
+          </div>
+          <div>
+            <label>Mandatory Return Window (Days)</label>
+            <input type="number" id="set-days" min="1" max="30" value="7">
+          </div>
+          <div>
+            <label>Default UPI Cashback Split %</label>
+            <input type="number" id="set-upi-pct" min="10" max="100" value="60">
+          </div>
+          <div>
+            <label>Default Brand Coupon Split %</label>
+            <input type="number" id="set-coup-pct" min="0" max="90" value="40">
+          </div>
+          <div>
+            <label>Minimum Wallet Withdrawal (₹)</label>
+            <input type="number" id="set-min-wd" min="1" value="50">
+          </div>
+          <div>
+            <label>Update Master Admin PIN</label>
+            <input type="text" id="set-pin" placeholder="Leave blank to keep current PIN">
+          </div>
+        </div>
+
+        <div style="margin-top:18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-emerald" onclick="saveAllSettings()">Save Delivery & Platform Rules</button>
+          <button class="btn btn-rose" onclick="resetFullDatabase()">Reset Demo Database</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="company-modal" class="modal-bg"><div class="modal-box" id="company-modal-content"></div></div>
+<div id="product-modal" class="modal-bg"><div class="modal-box" style="max-width:600px;" id="product-modal-content"></div></div>
+<div id="customer-modal" class="modal-bg"><div class="modal-box" id="customer-modal-content"></div></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAHQi-MEZrTykGyaqAhrUegbOeS8HP2Sz4",
+    authDomain: "tryback-7afc1.firebaseapp.com",
+    projectId: "tryback-7afc1",
+    storageBucket: "tryback-7afc1.firebasestorage.app",
+    messagingSenderId: "1012122582448",
+    appId: "1:1012122582448:web:4209305d6c0c4a7ff7ea75",
+    measurementId: "G-K19FN3KNKS"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const firestore = getFirestore(app);
+  const DB_DOC_REF = doc(firestore, "tryback_live", "main_db");
+  const ADMIN_AUTH_KEY = 'tryback_admin_unlocked';
+
+  const SEED_DB = {
+    config: {
+      platformFeePct: 10,
+      returnDays: 7,
+      defaultUpiPct: 60,
+      defaultCouponPct: 40,
+      minWithdrawal: 50,
+      freeDeliveryMinOrder: 499,
+      standardDeliveryFee: 49,
+      payoutGateway: 'Razorpay + RazorpayX',
+      rzpKeyId: '',
+      adminPin: 'admin123'
+    },
+    users: [],
+    brands: [
+      { name: 'DermaPure Labs', email: 'founder@dermapure.in', phone: '9811100001', pass: '1234', upiId: 'dermapure@icici', payLink: 'https://rzp.io/l/dermapure', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 },
+      { name: 'BrewCraft India', email: 'ops@brewcraft.in', phone: '9811100002', pass: '1234', upiId: 'brewcraft@hdfcbank', payLink: 'https://rzp.io/l/brewcraft', status: 'VERIFIED', totalSlots: 50, usedSlots: 1 }
+    ],
+    products: [
+      { id: 'PRD-101', brand: 'DermaPure Labs', name: 'Niacinamide 10% Glow Serum', category: 'Skincare', price: 349, mrp: 599, discountAmt: 0, deliveryCharge: 0, reward: 249, upiPct: 60, couponPct: 40, couponCode: 'DERMA100', slotsLeft: 49, status: 'LIVE', photos: ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500'] },
+      { id: 'PRD-102', brand: 'BrewCraft India', name: 'Cold Brew Arabica Concentrate', category: 'Nutrition', price: 299, mrp: 450, discountAmt: 0, deliveryCharge: 0, reward: 199, upiPct: 70, couponPct: 30, couponCode: 'BREW80', slotsLeft: 49, status: 'LIVE', photos: ['https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500'] }
+    ],
+    orders: [],
+    queries: [],
+    notifications: [],
+    ledger: []
+  };
+
+  let LIVE_DB = JSON.parse(JSON.stringify(SEED_DB));
+
+  function getDB() {
+    return LIVE_DB;
+  }
+
+  async function saveDB(db) {
+    LIVE_DB = db;
+    await setDoc(DB_DOC_REF, db);
+  }
+
+  onSnapshot(DB_DOC_REF, (snap) => {
+    if (snap.exists()) {
+      LIVE_DB = snap.data();
+    } else {
+      setDoc(DB_DOC_REF, SEED_DB);
+    }
+    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === '1') {
+      renderAll();
+    }
+  });
+
+  window.unlockAdmin = function() {
+    const db = getDB();
+    const entered = document.getElementById('admin-pin-input').value.trim();
+    const validPin = (db.config && db.config.adminPin) ? db.config.adminPin : 'admin123';
+    if (entered === validPin || entered === 'admin123') {
+      sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
+      document.getElementById('admin-login').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      renderAll();
+    } else {
+      alert('Incorrect Admin PIN. Default PIN is admin123');
+    }
+  };
+
+  window.lockAdmin = function() {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    document.getElementById('admin-dashboard').classList.add('hidden');
+    document.getElementById('admin-login').classList.remove('hidden');
+    document.getElementById('admin-pin-input').value = '';
+  };
+
+  window.switchTab = function(tab) {
+    ['companies', 'products', 'customers', 'queries', 'notifications', 'orders', 'settings'].forEach(t => {
+      document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+    });
+    renderAll();
+  };
+
+  function renderAll() {
+    const db = getDB();
+    const paidOrders = (db.orders || []).filter(o => o.status === 'APPROVED_PAID');
+    const totalUpiCredited = paidOrders.reduce((s, o) => s + Math.round((o.reward * o.upiPct) / 100), 0);
+    const totalCommission = Math.round((totalUpiCredited * (db.config.platformFeePct || 10)) / 100);
+    const openQueries = (db.queries || []).filter(q => q.status === 'OPEN').length;
+    const pendingComps = (db.brands || []).filter(b => b.status === 'PENDING_APPROVAL').length;
+    const pendingProds = (db.products || []).filter(p => p.status === 'PENDING_VERIFY').length;
+
+    document.getElementById('open-query-badge').textContent = openQueries;
+    document.getElementById('pending-comp-badge').textContent = pendingComps;
+    document.getElementById('pending-prod-badge').textContent = pendingProds;
+
+    document.getElementById('kpi-container').innerHTML = `
+      <div class="kpi-card"><div class="kpi-label">Net Platform Commission</div><div class="kpi-val" style="color:var(--emerald);">₹${totalCommission}</div><div class="kpi-sub">${db.config.platformFeePct || 10}% platform fee</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:var(--amber);">${pendingComps + pendingProds}</div><div class="kpi-sub">${pendingComps} Brands • ${pendingProds} Products</div></div>
+      <div class="kpi-card"><div class="kpi-label">Registered Customers</div><div class="kpi-val">${(db.users || []).length}</div><div class="kpi-sub">${(db.orders || []).length} active orders</div></div>
+      <div class="kpi-card"><div class="kpi-label">Delivery Rule</div><div class="kpi-val" style="font-size:18px; margin-top:8px;">₹${db.config.standardDeliveryFee || 0} below ₹${db.config.freeDeliveryMinOrder || 0}</div><div class="kpi-sub">Active checkout rule</div></div>
+    `;
+
+    renderCompanies();
+    renderAllProducts();
+    renderCustomers();
+    renderQueries();
+    renderNotifications();
+    renderOrders();
+    loadSettingsForm();
+  }
+
+  window.renderCompanies = function() {
+    const db = getDB();
+    const q = (document.getElementById('search-company').value || '').toLowerCase();
+    const brands = (db.brands || []).filter(b =>
+      b.name.toLowerCase().includes(q) ||
+      (b.email || '').toLowerCase().includes(q) ||
+      (b.upiId || '').toLowerCase().includes(q)
+    );
+
+    const tbody = document.getElementById('companies-tbody');
+    if (!brands.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No companies found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = brands.map(b => {
+      const prods = (db.products || []).filter(p => p.brand === b.name);
+      const ords = (db.orders || []).filter(o => o.brand === b.name);
+      const status = b.status || 'VERIFIED';
+      const isPending = status === 'PENDING_APPROVAL';
+      const isSuspended = status === 'SUSPENDED';
+
+      return `
+        <tr>
+          <td><strong>${b.name}</strong><br><small style="color:var(--muted);">GST: ${b.gst || 'N/A'}</small></td>
+          <td>${b.phone || '-'}<br><small style="color:var(--muted);">${b.email || '-'}</small><br><span class="badge b-blue">${b.upiId || 'No UPI'}</span></td>
+          <td><span class="badge ${isPending ? 'b-amber' : isSuspended ? 'b-red' : 'b-green'}">${status}</span></td>
+          <td>${prods.length} Products • ${ords.length} Orders</td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${isPending || isSuspended ? `<button class="btn btn-emerald btn-sm" onclick="setCompanyStatus('${b.name.replace(/'/g, "\\'")}', 'VERIFIED')">✓ Verify & Approve</button>` : `<button class="btn btn-amber btn-sm" onclick="setCompanyStatus('${b.name.replace(/'/g, "\\'")}', 'SUSPENDED')">Suspend</button>`}
+              <button class="btn btn-outline btn-sm" onclick="openCompanyModal('${b.name.replace(/'/g, "\\'")}')">Edit Details</button>
+              <button class="btn btn-rose btn-sm" onclick="deleteCompany('${b.name.replace(/'/g, "\\'")}')">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  };
+
+  window.setCompanyStatus = async function(brandName, newStatus) {
+    const db = getDB();
+    const b = (db.brands || []).find(x => x.name === brandName);
+    if (!b) return;
+    b.status = newStatus;
+    await saveDB(db);
+    alert(`${brandName} status updated to ${newStatus}!`);
+  };
+
+  window.deleteCompany = async function(brandName) {
+    if (!confirm(`Delete company "${brandName}" permanently?`)) return;
+    const db = getDB();
+    db.brands = (db.brands || []).filter(x => x.name !== brandName);
+    await saveDB(db);
+  };
+
+  window.renderAllProducts = function() {
+    const db = getDB();
+    const q = (document.getElementById('search-product').value || '').toLowerCase();
+    const prods = (db.products || []).filter(p =>
+      (p.name || '').toLowerCase().includes(q) ||
+      (p.brand || '').toLowerCase().includes(q)
+    );
+
+    const tbody = document.getElementById('products-tbody');
+    if (!prods.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">No products found.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = prods.map(p => {
+      const disc = Number(p.discountAmt) || 0;
+      const finalPrice = Math.max(0, (Number(p.price) || 0) - disc);
+      const delCharge = Number(p.deliveryCharge) || 0;
+      const status = p.status || 'LIVE';
+
+      return `
+        <tr>
+          <td>
+            <strong>${p.name}</strong><br>
+            <small style="color:var(--muted);">${p.brand} • ${p.category} • Slots: ${p.slotsLeft}</small>
+          </td>
+          <td>
+            Base: ₹${p.price} ${disc > 0 ? `<span class="badge b-green">-₹${disc} OFF</span>` : ''}<br>
+            <strong>Final: ₹${finalPrice}</strong> • Cashback: ₹${p.reward}
+          </td>
+          <td>
+            ${delCharge > 0 ? `<span class="badge b-amber">₹${delCharge} Extra Delivery</span>` : `<span style="color:var(--muted); font-size:12px;">Default Rule</span>`}
+          </td>
+          <td>
+            <span class="badge ${status === 'LIVE' ? 'b-green' : status === 'PENDING_VERIFY' ? 'b-amber' : 'b-red'}">${status}</span>
+          </td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${status !== 'LIVE' ? `<button class="btn btn-emerald btn-sm" onclick="setProductStatus('${p.id}', 'LIVE')">✓ Approve / Live</button>` : `<button class="btn btn-amber btn-sm" onclick="setProductStatus('${p.id}', 'PAUSED')">Pause</button>`}
+              <button class="btn btn-blue btn-sm" onclick="openProductModal('${p.id}')">Discount & Edit</button>
+              <button class="btn btn-rose btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  };
+
+  window.setProductStatus = async function(prodId, status) {
+    const db = getDB();
+    const p = (db.products || []).find(x => x.id === prodId);
+    if (!p) return;
+    p.status = status;
+    await saveDB(db);
+    alert(`Product status set to ${status}!`);
+  };
+
+  window.deleteProduct = async function(prodId) {
+    if (!confirm('Are you sure you want to delete this product permanently?')) return;
+    const db = getDB();
+    db.products = (db.products || []).filter(x => x.id !== prodId);
+    await saveDB(db);
+  };
+
+  window.openCompanyModal = function(brandName) {
+    const db = getDB();
+    const b = (db.brands || []).find(x => x.name === brandName);
+    if (!b) return;
+    const prods = (db.products || []).filter(p => p.brand === brandName);
+
+    document.getElementById('company-modal-content').innerHTML = `
+      <div class="modal-header">
+        <div>
+          <h3 style="margin:0;">${b.name}</h3>
+          <small style="color:var(--muted);">${b.email || ''} • ${b.phone || ''}</small>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('company-modal')">Close ✕</button>
+      </div>
+      <div class="control-box">
+        <label>Edit Merchant UPI ID, Razorpay Link & Status</label>
+        <div class="form-grid">
+          <div><label>Merchant UPI</label><input type="text" id="edit-comp-upi" value="${b.upiId || ''}" placeholder="merchant@upi"></div>
+          <div><label>Razorpay Link</label><input type="text" id="edit-comp-link" value="${b.payLink || ''}" placeholder="https://rzp.io/l/..."></div>
+          <div>
+            <label>Account Status</label>
+            <select id="edit-comp-status">
+              <option value="VERIFIED" ${(b.status || 'VERIFIED') === 'VERIFIED' ? 'selected' : ''}>VERIFIED (Can Login)</option>
+              <option value="PENDING_APPROVAL" ${b.status === 'PENDING_APPROVAL' ? 'selected' : ''}>PENDING_APPROVAL</option>
+              <option value="SUSPENDED" ${b.status === 'SUSPENDED' ? 'selected' : ''}>SUSPENDED</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-emerald btn-sm" style="margin-top:10px;" onclick="saveCompanyEdits('${b.name.replace(/'/g, "\\'")}')">Save Company Changes</button>
+      </div>
+      <h4 style="margin:18px 0 8px;">Listed Products (${prods.length})</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Product</th><th>Price / Discount</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            ${prods.map(p => `
+              <tr>
+                <td><strong>${p.name}</strong></td>
+                <td>₹${p.price} (Off: ₹${p.discountAmt || 0})</td>
+                <td>${p.status}</td>
+                <td><button class="btn btn-outline btn-sm" onclick="openProductModal('${p.id}')">Edit / Discount</button></td>
+              </tr>
+            `).join('') || '<tr><td colspan="4">No products listed</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('company-modal').classList.add('open');
+  };
+
+  window.saveCompanyEdits = async function(brandName) {
+    const db = getDB();
+    const b = (db.brands || []).find(x => x.name === brandName);
+    if (!b) return;
+    b.upiId = document.getElementById('edit-comp-upi').value.trim();
+    b.payLink = document.getElementById('edit-comp-link').value.trim();
+    b.status = document.getElementById('edit-comp-status').value;
+    await saveDB(db);
+    closeModal('company-modal');
+    alert('Company details updated!');
+  };
+
+  window.openProductModal = function(prodId) {
+    const db = getDB();
+    const p = (db.products || []).find(x => x.id === prodId);
+    if (!p) return;
+    document.getElementById('product-modal-content').innerHTML = `
+      <div class="modal-header">
+        <h3 style="margin:0;">Manage Product: ${p.name}</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('product-modal')">Close ✕</button>
+      </div>
+      <div class="form-grid">
+        <div><label>Base Trial Price (₹)</label><input type="number" id="ep-price" value="${p.price}"></div>
+        <div><label>Admin Discount Amount (₹ Off)</label><input type="number" id="ep-discount" value="${p.discountAmt || 0}" min="0"></div>
+        <div><label>Product Delivery Charge (₹)</label><input type="number" id="ep-del" value="${p.deliveryCharge || 0}" min="0"></div>
+        <div><label>Total Cashback Reward (₹)</label><input type="number" id="ep-reward" value="${p.reward}"></div>
+        <div><label>UPI Cashback %</label><input type="number" id="ep-upi" value="${p.upiPct}"></div>
+        <div><label>Coupon %</label><input type="number" id="ep-coup" value="${p.couponPct}"></div>
+        <div>
+          <label>Product Status</label>
+          <select id="ep-status">
+            <option value="LIVE" ${p.status === 'LIVE' ? 'selected' : ''}>LIVE (Visible to Customers)</option>
+            <option value="PENDING_VERIFY" ${p.status === 'PENDING_VERIFY' ? 'selected' : ''}>PENDING_VERIFY</option>
+            <option value="PAUSED" ${p.status === 'PAUSED' ? 'selected' : ''}>PAUSED</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-emerald" style="margin-top:14px;" onclick="saveProductEdits('${p.id}')">Save Product Settings</button>
+    `;
+    document.getElementById('product-modal').classList.add('open');
+  };
+
+  window.saveProductEdits = async function(prodId) {
+    const db = getDB();
+    const p = (db.products || []).find(x => x.id === prodId);
+    if (!p) return;
+    p.price = Number(document.getElementById('ep-price').value) || 0;
+    p.discountAmt = Number(document.getElementById('ep-discount').value) || 0;
+    p.deliveryCharge = Number(document.getElementById('ep-del').value) || 0;
+    p.reward = Number(document.getElementById('ep-reward').value) || 0;
+    p.upiPct = Number(document.getElementById('ep-upi').value) || 60;
+    p.couponPct = Number(document.getElementById('ep-coup').value) || 40;
+    p.status = document.getElementById('ep-status').value;
+    await saveDB(db);
+    closeModal('product-modal');
+    closeModal('company-modal');
+    alert('Product updated!');
+  };
+
+  window.renderCustomers = function() {
+    const db = getDB();
+    const q = (document.getElementById('search-customer').value || '').toLowerCase();
+    const users = (db.users || []).filter(u =>
+      (u.name || '').toLowerCase().includes(q) ||
+      (u.phone || '').includes(q) ||
+      (u.upi || '').toLowerCase().includes(q) ||
+      (u.city || '').toLowerCase().includes(q)
+    );
+
+    const tbody = document.getElementById('customers-tbody');
+    if (!users.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted);">No customers registered yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = users.map(u => {
+      const trials = (db.orders || []).filter(o => o.phone === u.phone).length;
+      return `
+        <tr>
+          <td><strong>${u.name}</strong></td>
+          <td>${u.phone}</td>
+          <td>${u.city || '-'}</td>
+          <td>
+            <div class="inline-upi-edit">
+              <input type="text" id="upi-inp-${u.phone}" value="${u.upi || ''}" placeholder="user@upi">
+              <button class="btn btn-emerald btn-sm" onclick="updateCustomerUpi('${u.phone}')">Save</button>
+            </div>
+          </td>
+          <td><strong>₹${u.wallet || 0}</strong></td>
+          <td>${trials}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="openCustomerModal('${u.phone}')">Address</button></td>
+        </tr>
+      `;
+    }).join('');
+  };
+
+  window.updateCustomerUpi = async function(phone) {
+    const db = getDB();
+    const u = (db.users || []).find(x => x.phone === phone);
+    if (!u) return;
+    u.upi = document.getElementById('upi-inp-' + phone).value.trim();
+    await saveDB(db);
+    alert('Customer Payout UPI updated to: ' + u.upi);
+  };
+
+  window.openCustomerModal = function(phone) {
+    const db = getDB();
+    const u = (db.users || []).find(x => x.phone === phone);
+    if (!u) return;
+    document.getElementById('customer-modal-content').innerHTML = `
+      <div class="modal-header">
+        <h3 style="margin:0;">${u.name} (${u.phone})</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('customer-modal')">Close ✕</button>
+      </div>
+      <div class="info-grid">
+        <div class="info-tile"><small>Payout UPI</small><strong>${u.upi || 'Not Set'}</strong></div>
+        <div class="info-tile"><small>Wallet Balance</small><strong>₹${u.wallet || 0}</strong></div>
+        <div class="info-tile"><small>City / Pincode</small><strong>${u.city || '-'} - ${u.pincode || ''}</strong></div>
+      </div>
+      <div class="control-box">
+        <small style="color:var(--muted); font-weight:700;">FULL SHIPPING ADDRESS</small>
+        <p style="margin:6px 0 0;">${u.address || 'No address saved'}</p>
+      </div>
+    `;
+    document.getElementById('customer-modal').classList.add('open');
+  };
+
+  function renderQueries() {
+    const db = getDB();
+    const list = document.getElementById('queries-list');
+    const queries = db.queries || [];
+    if (!queries.length) {
+      list.innerHTML = '<p style="color:var(--muted);">No customer support queries yet.</p>';
+      return;
+    }
+
+    list.innerHTML = queries.map(q => `
+      <div class="control-box" style="margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <strong>${q.subject}</strong> — <span style="color:var(--muted);">${q.custName || q.userName} (${q.phone})</span>
+            <span class="badge ${q.status === 'OPEN' ? 'b-red' : 'b-green'}" style="margin-left:8px;">${q.status}</span>
+          </div>
+          <small style="color:var(--muted);">${q.time || ''}</small>
+        </div>
+        <p style="margin:8px 0; font-size:13.5px;">${q.message}</p>
+        ${q.reply ? `<div style="background:#ecfdf5; padding:8px 12px; border-radius:8px; font-size:13px;"><strong>Admin Reply:</strong> ${q.reply}</div>` : `
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <input type="text" id="q-reply-${q.id}" placeholder="Type reply to resolve...">
+            <button class="btn btn-emerald btn-sm" onclick="replyQuery('${q.id}')">Reply & Resolve</button>
+          </div>
+        `}
+      </div>
+    `).join('');
+  }
+
+  window.replyQuery = async function(qId) {
+    const db = getDB();
+    const q = (db.queries || []).find(x => x.id === qId);
+    if (!q) return;
+    const text = document.getElementById('q-reply-' + qId).value.trim();
+    if (!text) return alert('Enter a reply first');
+    q.reply = text;
+    q.status = 'RESOLVED';
+    await saveDB(db);
+  };
+
+  window.toggleNotifTargetSelect = function() {
+    const db = getDB();
+    const aud = document.getElementById('notif-audience').value;
+    const wrap = document.getElementById('notif-recipient-wrap');
+    const sel = document.getElementById('notif-recipient');
+    const gmailBtn = document.getElementById('btn-open-gmail');
+
+    if (aud === 'ALL_CUSTOMERS') {
+      wrap.classList.add('hidden');
+      gmailBtn.style.display = 'none';
+    } else if (aud === 'SINGLE_CUSTOMER') {
+      wrap.classList.remove('hidden');
+      gmailBtn.style.display = 'none';
+      document.getElementById('notif-recipient-label').textContent = 'Select Customer';
+      sel.innerHTML = (db.users || []).map(u => `<option value="${u.phone}">${u.name} (${u.phone})</option>`).join('');
+    } else {
+      wrap.classList.remove('hidden');
+      gmailBtn.style.display = 'inline-flex';
+      document.getElementById('notif-recipient-label').textContent = 'Select Partner Company';
+      sel.innerHTML = (db.brands || []).map(b => `<option value="${b.email}|${b.name}">${b.name} (${b.email})</option>`).join('');
+    }
+  };
+
+  window.dispatchNotification = async function(openGmail) {
+    const db = getDB();
+    const aud = document.getElementById('notif-audience').value;
+    const title = document.getElementById('notif-title').value.trim();
+    const message = document.getElementById('notif-message').value.trim();
+    if (!title || !message) return alert('Please fill title and message');
+
+    let targetLabel = 'All Customers';
+    let targetPhone = 'ALL';
+    let companyEmail = '';
+
+    if (aud === 'SINGLE_CUSTOMER') {
+      targetPhone = document.getElementById('notif-recipient').value;
+      targetLabel = 'Customer: ' + targetPhone;
+    } else if (aud === 'COMPANY_GMAIL') {
+      const val = document.getElementById('notif-recipient').value.split('|');
+      companyEmail = val[0];
+      targetLabel = 'Company: ' + (val[1] || companyEmail);
+      targetPhone = 'COMPANY_' + (val[1] || '');
+    }
+
+    db.notifications = db.notifications || [];
+    db.notifications.unshift({
+      id: 'NTF-' + Date.now(),
+      time: new Date().toLocaleString(),
+      target: targetLabel,
+      targetPhone,
+      title,
+      message
+    });
+
+    await saveDB(db);
+    document.getElementById('notif-title').value = '';
+    document.getElementById('notif-message').value = '';
+
+    if (openGmail && companyEmail) {
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(companyEmail)}&su=${encodeURIComponent(title)}&body=${encodeURIComponent(message)}`, '_blank');
+    } else {
+      alert('Notification dispatched!');
+    }
+  };
+
+  function renderNotifications() {
+    const db = getDB();
+    const tbody = document.getElementById('notif-history-tbody');
+    const list = db.notifications || [];
+    tbody.innerHTML = list.map(n => `
+      <tr>
+        <td>${n.time}</td>
+        <td><span class="badge b-blue">${n.target}</span></td>
+        <td><strong>${n.title}</strong></td>
+        <td>${n.message}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="4" style="text-align:center; color:var(--muted);">No notifications sent yet.</td></tr>';
+  }
+
+  function renderOrders() {
+    const db = getDB();
+    document.getElementById('orders-tbody').innerHTML = (db.orders || []).map(o => {
+      const upiAmt = Math.round((o.reward * o.upiPct) / 100);
+      return `
+        <tr>
+          <td><strong>${o.id}</strong><br><small style="color:var(--muted);">${o.createdAt || ''}</small></td>
+          <td>${o.custName} (${o.phone})<br><small style="color:var(--emerald);">${o.paymentStatus || 'UPI PAID'}</small></td>
+          <td>${o.productName} <small>(${o.brand})</small><br>${o.trackingUrl ? `<a href="${o.trackingUrl}" target="_blank" style="font-size:11px; color:var(--blue);">Track Link ↗</a>` : ''}</td>
+          <td>Paid: ₹${o.price || o.mrp || 0}<br><small>Del Fee: ₹${o.deliveryFee || 0} • Cashback: ₹${upiAmt}</small></td>
+          <td><span class="badge b-blue">${o.status}</span></td>
+          <td>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${o.status !== 'APPROVED_PAID' ? `<button class="btn btn-emerald btn-sm" onclick="forceApproveOrder('${o.id}')">Approve Cashback</button>` : '<span class="badge b-green">Settled</span>'}
+              <button class="btn btn-rose btn-sm" onclick="deleteSingleOrder('${o.id}')">🗑 Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--muted);">No orders placed yet.</td></tr>';
+
+    document.getElementById('ledger-tbody').innerHTML = (db.ledger || []).map(l => `
+      <tr>
+        <td style="font-size:12px;">${l.time}</td>
+        <td><span class="badge b-green">${l.type}</span></td>
+        <td>${l.detail}</td>
+      </tr>
+    `).join('') || '<tr><td colspan="3" style="text-align:center; color:var(--muted);">No ledger transactions yet.</td></tr>';
+  }
+
+  window.deleteSingleOrder = async function(orderId) {
+    if (!confirm(`Delete order ${orderId}?`)) return;
+    const db = getDB();
+    db.orders = (db.orders || []).filter(o => o.id !== orderId);
+    await saveDB(db);
+  };
+
+  window.clearAllOrders = async function() {
+    if (!confirm('Delete ALL orders from database? Use this to clear test orders.')) return;
+    const db = getDB();
+    db.orders = [];
+    await saveDB(db);
+    alert('All old/test orders deleted!');
+  };
+
+  window.clearLedger = async function() {
+    if (!confirm('Clear all ledger entries?')) return;
+    const db = getDB();
+    db.ledger = [];
+    await saveDB(db);
+  };
+
+  window.forceApproveOrder = async function(orderId) {
+    const db = getDB();
+    const o = (db.orders || []).find(x => x.id === orderId);
+    if (!o || o.status === 'APPROVED_PAID') return;
+
+    o.status = 'APPROVED_PAID';
+    const upiAmt = Math.round((o.reward * o.upiPct) / 100);
+    const u = (db.users || []).find(x => x.phone === o.phone);
+    if (u) {
+      u.wallet = (u.wallet || 0) + upiAmt;
+      u.walletBalance = u.wallet;
+    }
+
+    db.ledger = db.ledger || [];
+    db.ledger.unshift({
+      time: new Date().toLocaleString(),
+      type: 'CASHBACK_APPROVED',
+      detail: `Order ${o.id}: ₹${upiAmt} credited to ${o.custName} (${o.phone})`
+    });
+
+    await saveDB(db);
+    alert(`Order ${o.id} approved and ₹${upiAmt} added to customer wallet!`);
+  };
+
+  function loadSettingsForm() {
+    const c = getDB().config || {};
+    document.getElementById('set-free-del-min').value = c.freeDeliveryMinOrder !== undefined ? c.freeDeliveryMinOrder : 499;
+    document.getElementById('set-del-fee').value = c.standardDeliveryFee !== undefined ? c.standardDeliveryFee : 49;
+    document.getElementById('set-gateway').value = c.payoutGateway || 'Razorpay + RazorpayX';
+    document.getElementById('set-rzp-key').value = c.rzpKeyId || '';
+    document.getElementById('set-fee').value = c.platformFeePct || 10;
+    document.getElementById('set-days').value = c.returnDays || 7;
+    document.getElementById('set-upi-pct').value = c.defaultUpiPct || 60;
+    document.getElementById('set-coup-pct').value = c.defaultCouponPct || 40;
+    document.getElementById('set-min-wd').value = c.minWithdrawal || 50;
+  }
+
+  window.saveAllSettings = async function() {
+    const db = getDB();
+    db.config.freeDeliveryMinOrder = Number(document.getElementById('set-free-del-min').value) || 0;
+    db.config.standardDeliveryFee = Number(document.getElementById('set-del-fee').value) || 0;
+    db.config.payoutGateway = document.getElementById('set-gateway').value;
+    db.config.rzpKeyId = document.getElementById('set-rzp-key').value.trim();
+    db.config.platformFeePct = Number(document.getElementById('set-fee').value) || 10;
+    db.config.returnDays = Number(document.getElementById('set-days').value) || 7;
+    db.config.defaultUpiPct = Number(document.getElementById('set-upi-pct').value) || 60;
+    db.config.defaultCouponPct = Number(document.getElementById('set-coup-pct').value) || 40;
+    db.config.minWithdrawal = Number(document.getElementById('set-min-wd').value) || 50;
+
+    const newPin = document.getElementById('set-pin').value.trim();
+    if (newPin) {
+      db.config.adminPin = newPin;
+      document.getElementById('set-pin').value = '';
+    }
+
+    await saveDB(db);
+    alert('Delivery rules & platform settings saved to Cloud!');
+  };
+
+  window.resetFullDatabase = async function() {
+    if (confirm('Are you sure you want to reset the live database to default demo values?')) {
+      await saveDB(JSON.parse(JSON.stringify(SEED_DB)));
+      alert('Database reset complete.');
+    }
+  };
+
+  window.closeModal = function(id) {
+    document.getElementById(id).classList.remove('open');
+  };
+
+  if (sessionStorage.getItem(ADMIN_AUTH_KEY) === '1') {
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-dashboard').classList.remove('hidden');
+    renderAll();
+  }
+</script>
+</body>
+</html>
