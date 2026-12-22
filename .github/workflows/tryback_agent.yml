@@ -1,0 +1,30 @@
+name: TryBack Auto Agent
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * *" # Har roz subah ~9:30 AM IST par auto-run
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests fpdf
+      - name: Run TryBack AI Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
+        run: python tryback_ai_agent.py
+      - name: Commit generated PDF
+        run: |
+          git config user.name "TryBack Bot"
+          git config user.email "bot@tryback.local"
+          git add generated_pdfs/
+          git commit -m "Add AI generated PDF" || echo "No changes"
+          git push
