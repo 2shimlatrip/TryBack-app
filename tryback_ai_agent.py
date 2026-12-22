@@ -10,13 +10,37 @@ FIREBASE_URL = os.environ["FIREBASE_DB_URL"].rstrip("/")
 
 
 def call_gemini(prompt):
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
     headers = {
         "Content-Type": "application/json",
         "x-goog-api-key": GEMINI_KEY,
     }
+    # Step 1: API key ke liye available models ki list lein
+    models_res = requests.get(
+        "https://generativelanguage.googleapis.com/v1beta/models",
+        headers=headers,
+        timeout=30,
+    )
+    print("MODELS STATUS:", models_res.status_code)
+    print("MODELS BODY:", models_res.text[:1000])
+    models_res.raise_for_status()
+
+    # Step 2: generateContent support karne wala flash model (ya koi bhi valid model) chunein
+    models = models_res.json().get("models", [])
+    valid = [
+        m["name"]
+        for m in models
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+    ]
+    chosen = next((n for n in valid if "flash" in n), valid[0])
+    print("USING MODEL:", chosen)
+
+    # Step 3: API call karein (chosen mein 'models/...' pehle se hota hai)
+    url = f"https://generativelanguage.googleapis.com/v1beta/{chosen}:generateContent"
     res = requests.post(
-        url, headers=headers, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90
+        url,
+        headers=headers,
+        json={"contents": [{"parts": [{"text": prompt}]}]},
+        timeout=90,
     )
     res.raise_for_status()
     text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
