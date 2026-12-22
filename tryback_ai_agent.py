@@ -10,21 +10,14 @@ FIREBASE_URL = os.environ["FIREBASE_DB_URL"].rstrip("/")
 
 
 def call_gemini(prompt):
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+   url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
     headers = {
         "Content-Type": "application/json",
         "x-goog-api-key": GEMINI_KEY,
     }
-    res = requests.post(
-        url, headers=headers, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90
-    )
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    res = requests.post(url, headers=headers, json=payload, timeout=90)
     res.raise_for_status()
-  text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
-  return text.strip()
-
-
-def create_product_plan():
-  prompt = """Choose 1 trending US digital PDF guide topic (productivity, budget, wellness, or AI prompts).
 Return ONLY valid JSON with no extra text:
 {"id":"unique_slug_id","title":"Product Title","subtitle":"Short subtitle","description":"2-sentence sales description","price_usd":17,"chapters":["Chapter 1 title", "... (total 28 chapter titles)"]}"""
   raw = call_gemini(prompt).replace("```json", "").replace("```", "").strip()
