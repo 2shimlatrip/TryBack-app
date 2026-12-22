@@ -10,11 +10,15 @@ FIREBASE_URL = os.environ["FIREBASE_DB_URL"].rstrip("/")
 
 
 def call_gemini(prompt):
-  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={GEMINI_KEY}"
-  res = requests.post(
-      url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90
-  )
-  res.raise_for_status()
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": GEMINI_KEY,
+    }
+    res = requests.post(
+        url, headers=headers, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=90
+    )
+    res.raise_for_status()
   text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
   return text.strip()
 
