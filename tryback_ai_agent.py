@@ -55,6 +55,8 @@ def call_gemini(prompt):
         json={"contents": [{"parts": [{"text": prompt}]}]},
         timeout=90,
     )
+    print("GEMINI STATUS:", res.status_code)
+    print("GEMINI RESPONSE:", res.text[:500])
     res.raise_for_status()
     text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
     return text.strip()
