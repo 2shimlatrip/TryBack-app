@@ -21,7 +21,7 @@ def call_gemini(prompt):
     res.raise_for_status()
     text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
     return text.strip()
-  return json.loads(raw)
+    return json.loads(raw)
 
 
 def generate_pdf(meta, filename):
