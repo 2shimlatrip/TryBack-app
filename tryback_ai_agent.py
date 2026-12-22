@@ -21,6 +21,13 @@ def call_gemini(prompt):
     res.raise_for_status()
     text = res.json()["candidates"][0]["content"]["parts"][0]["text"]
     return text.strip()
+
+
+def create_product_plan():
+    prompt = """Choose 1 trending US digital PDF guide topic (productivity, budget, wellness, or AI prompts).
+Return ONLY valid JSON with no extra text:
+{"id": "unique-slug-id", "title": "Product Title", "subtitle": "Short subtitle", "description": "2 sentence sales description", "price_usd": 17}"""
+    raw = call_gemini(prompt).replace("```json", "").replace("```", "").strip()
     return json.loads(raw)
 
 
