@@ -31,7 +31,20 @@ def call_gemini(prompt):
         for m in models
         if "generateContent" in m.get("supportedGenerationMethods", [])
     ]
-    chosen = next((n for n in valid if "flash" in n), valid[0])
+    chosen = next(
+        (
+            n
+            for n in valid
+            if "flash" in n
+            and "tts" not in n
+            and "image" not in n
+            and "audio" not in n
+        ),
+        next(
+            (n for n in valid if "tts" not in n and "image" not in n and "audio" not in n),
+            valid[0],
+        ),
+    )
     print("USING MODEL:", chosen)
 
     # Step 3: API call karein (chosen mein 'models/...' pehle se hota hai)
